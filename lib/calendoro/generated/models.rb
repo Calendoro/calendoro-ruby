@@ -5794,6 +5794,7 @@ module Calendoro
       field :schedules, 'schedules', nil
       field :bookings, 'bookings', nil
       field :contacts, 'contacts', nil
+      field :users, 'users', nil
       field :routing_forms, 'routingForms', nil
       field :webhooks, 'webhooks', nil
       field :link_aliases, 'linkAliases', nil
@@ -5856,6 +5857,8 @@ module Calendoro
       field :notify, 'notify', nil
       field :fire_webhooks, 'fireWebhooks', nil
       field :create_link_aliases, 'createLinkAliases', nil
+      field :business_ids, 'businessIds', [nil]
+      field :user_match, 'userMatch', nil
     end
 
     class ImportsV2StartDto < ::Calendoro::Model

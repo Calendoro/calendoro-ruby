@@ -4813,6 +4813,7 @@ module Calendoro
       attr_accessor schedules: Integer?
       attr_accessor bookings: Integer?
       attr_accessor contacts: Integer?
+      attr_accessor users: Integer?
       attr_accessor routing_forms: Integer?
       attr_accessor webhooks: Integer?
       attr_accessor link_aliases: Integer?
@@ -4867,6 +4868,8 @@ module Calendoro
       attr_accessor notify: bool?
       attr_accessor fire_webhooks: bool?
       attr_accessor create_link_aliases: bool?
+      attr_accessor business_ids: Array[String]?
+      attr_accessor user_match: String?
     end
     class ImportsV2StartDto < ::Calendoro::Model
       attr_accessor id: String?
