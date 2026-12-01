@@ -849,12 +849,7 @@ module Calendoro
       attr_accessor id: String?
       attr_accessor type: String?
       attr_accessor created_at: String?
-      attr_accessor data: Calendoro::Models::AppsHookEnvelopeDtoData?
-    end
-    class AppsHookEnvelopeDtoData < ::Calendoro::Model
-      attr_accessor booking: Calendoro::Models::BookingDto?
-      attr_accessor previous_start_at: String?
-      attr_accessor cancelled_by: String?
+      attr_accessor data: Hash[String, untyped]?
     end
     class AppsHookSamplesResponse < ::Calendoro::Model
       attr_accessor data: Array[Calendoro::Models::AppsHookEnvelopeDto]?
@@ -921,6 +916,10 @@ module Calendoro
       attr_accessor longitude: Float?
       attr_accessor units: String?
     end
+    class AppsSearchContactsResponse < ::Calendoro::Model
+      attr_accessor data: Array[Calendoro::Models::ContactsContactDto]?
+      attr_accessor next_cursor: String?
+    end
     class AppsSlackChannelOptionDto < ::Calendoro::Model
       attr_accessor id: String?
       attr_accessor name: String?
@@ -956,6 +955,7 @@ module Calendoro
       attr_accessor event: String?
       attr_accessor created_at: String?
       attr_accessor secret: String?
+      attr_accessor expires_at: untyped?
     end
     class AppsTrackingDto < ::Calendoro::Model
       attr_accessor ga4_measurement_id: String?
@@ -1100,6 +1100,9 @@ module Calendoro
       attr_accessor end_at: String?
       attr_accessor time_zone: String?
       attr_accessor invitee: Calendoro::Models::BookingDtoInvitee?
+      attr_accessor external_id: String?
+      attr_accessor metadata: Hash[String, untyped]?
+      attr_accessor rsvp_status: String?
       attr_accessor answers: Hash[String, String]?
       attr_accessor answer_files: Hash[String, String]?
       attr_accessor location: untyped?
@@ -1117,6 +1120,7 @@ module Calendoro
     class BookingDtoInvitee < ::Calendoro::Model
       attr_accessor name: String?
       attr_accessor email: String?
+      attr_accessor external_id: String?
     end
     class BookingDtoRescheduleRequest < ::Calendoro::Model
       attr_accessor requested_at: String?
@@ -1293,6 +1297,29 @@ module Calendoro
       attr_accessor name: String?
       attr_accessor primary: bool?
       attr_accessor time_zone: String?
+    end
+    class CalendarFeedCreateRequest < ::Calendoro::Model
+      attr_accessor scope: String?
+      attr_accessor event_type_ids: Array[String]?
+      attr_accessor include_external: bool?
+      attr_accessor past_days: Integer?
+      attr_accessor future_days: Integer?
+    end
+    class CalendarFeedDto < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor url: String?
+      attr_accessor scope: String?
+      attr_accessor event_type_ids: Array[String]?
+      attr_accessor include_external: bool?
+      attr_accessor past_days: Integer?
+      attr_accessor future_days: Integer?
+      attr_accessor created_at: String?
+      attr_accessor rotated_at: String?
+      attr_accessor last_fetched_at: String?
+    end
+    class CalendarFeedsListResponse < ::Calendoro::Model
+      attr_accessor data: Array[Calendoro::Models::CalendarFeedDto]?
+      attr_accessor next_cursor: String?
     end
     class CalsyncAddSmartMeetingRequest < ::Calendoro::Model
       attr_accessor connection_id: String?
@@ -2058,6 +2085,9 @@ module Calendoro
       attr_accessor visits: Float?
       attr_accessor email_company: String?
     end
+    class ClaimParams < ::Calendoro::Model
+      attr_accessor token: String?
+    end
     class CommerceAddClassSessionsRequest < ::Calendoro::Model
       attr_accessor start_at: String?
       attr_accessor time_zone: String?
@@ -2103,7 +2133,7 @@ module Calendoro
     end
     class CommerceClassBookRequest < ::Calendoro::Model
       attr_accessor time_zone: String?
-      attr_accessor invitee: Calendoro::Models::CreateBookingRequestInvitee?
+      attr_accessor invitee: Calendoro::Models::PublicCreateBookingRequestInvitee?
       attr_accessor answers: Hash[String, String]?
       attr_accessor recurrence_count: Integer?
       attr_accessor duration_minutes: Integer?
@@ -2255,7 +2285,7 @@ module Calendoro
     end
     class CommerceEventBookRequest < ::Calendoro::Model
       attr_accessor time_zone: String?
-      attr_accessor invitee: Calendoro::Models::CreateBookingRequestInvitee?
+      attr_accessor invitee: Calendoro::Models::PublicCreateBookingRequestInvitee?
       attr_accessor answers: Hash[String, String]?
       attr_accessor recurrence_count: Integer?
       attr_accessor duration_minutes: Integer?
@@ -2443,7 +2473,7 @@ module Calendoro
       attr_accessor start_at: String?
       attr_accessor start_ats: Array[String]?
       attr_accessor time_zone: String?
-      attr_accessor invitee: Calendoro::Models::Ideas2CreateRelayRequestParticipantsItem?
+      attr_accessor invitee: Calendoro::Models::PublicCreateBookingRequestInvitee?
       attr_accessor phone: String?
       attr_accessor locale: String?
       attr_accessor trust: Calendoro::Models::PublicCreateBookingRequestTrust?
@@ -2651,7 +2681,7 @@ module Calendoro
     end
     class CommerceServiceBookRequest < ::Calendoro::Model
       attr_accessor time_zone: String?
-      attr_accessor invitee: Calendoro::Models::CreateBookingRequestInvitee?
+      attr_accessor invitee: Calendoro::Models::PublicCreateBookingRequestInvitee?
       attr_accessor answers: Hash[String, String]?
       attr_accessor recurrence_count: Integer?
       attr_accessor duration_minutes: Integer?
@@ -3162,6 +3192,10 @@ module Calendoro
       attr_accessor time_zone: String?
       attr_accessor invitee: Calendoro::Models::CreateBookingRequestInvitee?
       attr_accessor answers: Hash[String, String]?
+      attr_accessor external_id: String?
+      attr_accessor metadata: Hash[String, untyped]?
+      attr_accessor notifications: String?
+      attr_accessor rsvp_status: String?
       attr_accessor recurrence_count: Integer?
       attr_accessor duration_minutes: Integer?
       attr_accessor location: Calendoro::Models::CreateBookingRequestLocation?
@@ -3172,6 +3206,7 @@ module Calendoro
     class CreateBookingRequestInvitee < ::Calendoro::Model
       attr_accessor name: String?
       attr_accessor email: String?
+      attr_accessor external_id: String?
     end
     class CreateBookingRequestLocation < ::Calendoro::Model
       attr_accessor index: Integer?
@@ -3201,6 +3236,8 @@ module Calendoro
       attr_accessor recurrence: Calendoro::Models::EventTypeRecurrenceDto2?
       attr_accessor round_robin: Calendoro::Models::RoundRobinSettingsDto2?
       attr_accessor settings: Calendoro::Models::EventTypeSettingsDto2?
+      attr_accessor external_id: String?
+      attr_accessor metadata: Hash[String, untyped]?
     end
     class CreateEventTypeRequestLocation < ::Calendoro::Model
       attr_accessor kind: String?
@@ -3328,7 +3365,7 @@ module Calendoro
     class CreateTeamPublicBookingRequest < ::Calendoro::Model
       attr_accessor start_at: String?
       attr_accessor time_zone: String?
-      attr_accessor invitee: Calendoro::Models::CreateBookingRequestInvitee?
+      attr_accessor invitee: Calendoro::Models::PublicCreateBookingRequestInvitee?
       attr_accessor answers: Hash[String, String]?
       attr_accessor recurrence_count: Integer?
       attr_accessor duration_minutes: Integer?
@@ -3351,8 +3388,10 @@ module Calendoro
       attr_accessor payload_template: String?
       attr_accessor custom_headers: Hash[String, String]?
       attr_accessor version: String?
+      attr_accessor payload_format: String?
       attr_accessor user_ids: Array[String]?
       attr_accessor team_ids: Array[String]?
+      attr_accessor starting_soon_offsets_minutes: Array[Integer]?
     end
     class CrmAttachGreenhouseLinkResponse < ::Calendoro::Model
       attr_accessor attached: bool?
@@ -3469,6 +3508,54 @@ module Calendoro
       attr_accessor sync_delay_minutes: Integer?
       attr_accessor sync_team_ids: Array[String]?
     end
+    class CrosslyCancelOccurrenceRequest < ::Calendoro::Model
+      attr_accessor reason: String?
+      attr_accessor notify: bool?
+    end
+    class CrosslyCancelOccurrenceResponse < ::Calendoro::Model
+      attr_accessor occurrence_id: String?
+      attr_accessor start_at: String?
+      attr_accessor end_at: String?
+      attr_accessor seats_left: Integer?
+      attr_accessor cancelled: bool?
+      attr_accessor cancelled_bookings: Integer?
+    end
+    class CrosslyExternalEventDto < ::Calendoro::Model
+      attr_accessor external_id: String?
+      attr_accessor title: String?
+      attr_accessor start_at: String?
+      attr_accessor end_at: String?
+      attr_accessor all_day: bool?
+      attr_accessor status: String?
+      attr_accessor url: String?
+      attr_accessor kind: String?
+      attr_accessor blocks_availability: bool?
+    end
+    class CrosslyExternalEventRequest < ::Calendoro::Model
+      attr_accessor title: String?
+      attr_accessor start_at: String?
+      attr_accessor end_at: String?
+      attr_accessor all_day: bool?
+      attr_accessor status: String?
+      attr_accessor url: String?
+      attr_accessor kind: String?
+      attr_accessor blocks_availability: bool?
+    end
+    class CrosslyListExternalEventsResponse < ::Calendoro::Model
+      attr_accessor data: Array[Calendoro::Models::CrosslyExternalEventDto]?
+      attr_accessor next_cursor: String?
+    end
+    class CrosslyListOccurrencesResponse < ::Calendoro::Model
+      attr_accessor data: Array[Calendoro::Models::CrosslyOccurrenceDto]?
+      attr_accessor next_cursor: String?
+    end
+    class CrosslyOccurrenceDto < ::Calendoro::Model
+      attr_accessor occurrence_id: String?
+      attr_accessor start_at: String?
+      attr_accessor end_at: String?
+      attr_accessor seats_left: Integer?
+      attr_accessor cancelled: bool?
+    end
     class DeveloperAuthorizedAppDto < ::Calendoro::Model
       attr_accessor app_id: String?
       attr_accessor name: String?
@@ -3507,6 +3594,7 @@ module Calendoro
       attr_accessor type: String?
       attr_accessor redirect_uris: Array[String]?
       attr_accessor scopes: Array[String]?
+      attr_accessor platform_tenants: bool?
     end
     class DeveloperCreateOAuthAppResponse < ::Calendoro::Model
       attr_accessor app: Calendoro::Models::DeveloperOAuthAppDto?
@@ -3537,6 +3625,7 @@ module Calendoro
       attr_accessor type: String?
       attr_accessor redirect_uris: Array[String]?
       attr_accessor scopes: Array[String]?
+      attr_accessor platform_tenants: bool?
       attr_accessor created_at: String?
     end
     class DeveloperRequestLogDto2 < ::Calendoro::Model
@@ -3559,6 +3648,9 @@ module Calendoro
       attr_accessor type: String?
       attr_accessor mode: String?
       attr_accessor delivery: String?
+    end
+    class DeveloperUpdateOAuthAppRequest < ::Calendoro::Model
+      attr_accessor platform_tenants: bool?
     end
     class DomainsBrandingDto < ::Calendoro::Model
       attr_accessor brand_color: String?
@@ -3855,6 +3947,8 @@ module Calendoro
       attr_accessor recurrence: Calendoro::Models::EventTypeRecurrenceDto?
       attr_accessor round_robin: Calendoro::Models::RoundRobinSettingsDto?
       attr_accessor settings: Calendoro::Models::EventTypeSettingsDto?
+      attr_accessor external_id: String?
+      attr_accessor metadata: Hash[String, untyped]?
       attr_accessor created_at: String?
       attr_accessor updated_at: String?
     end
@@ -3930,10 +4024,20 @@ module Calendoro
     class EventTypeRecurrenceDto < ::Calendoro::Model
       attr_accessor frequency: String?
       attr_accessor max_occurrences: Integer?
+      attr_accessor interval: Integer?
+      attr_accessor until_: String?
+      attr_accessor count: Integer?
+      attr_accessor by_weekday: Array[String]?
+      attr_accessor start_at: String?
     end
     class EventTypeRecurrenceDto2 < ::Calendoro::Model
       attr_accessor frequency: String?
       attr_accessor max_occurrences: Integer?
+      attr_accessor interval: Integer?
+      attr_accessor until_: String?
+      attr_accessor count: Integer?
+      attr_accessor by_weekday: Array[String]?
+      attr_accessor start_at: String?
     end
     class EventTypeSettingsDto < ::Calendoro::Model
       attr_accessor schedule_id: String?
@@ -4281,6 +4385,10 @@ module Calendoro
       attr_accessor time_zone: String?
       attr_accessor invitee: Calendoro::Models::CreateBookingRequestInvitee?
       attr_accessor answers: Hash[String, String]?
+      attr_accessor external_id: String?
+      attr_accessor metadata: Hash[String, untyped]?
+      attr_accessor notifications: String?
+      attr_accessor rsvp_status: String?
       attr_accessor recurrence_count: Integer?
       attr_accessor duration_minutes: Integer?
       attr_accessor location: Calendoro::Models::CreateBookingRequestLocation?
@@ -4398,15 +4506,11 @@ module Calendoro
     end
     class Ideas2CreateRelayRequest < ::Calendoro::Model
       attr_accessor event_type_id: String?
-      attr_accessor participants: Array[Calendoro::Models::Ideas2CreateRelayRequestParticipantsItem]?
+      attr_accessor participants: Array[Calendoro::Models::PublicCreateBookingRequestInvitee]?
       attr_accessor window_days: Integer?
       attr_accessor expires_in_days: Integer?
       attr_accessor time_zone: String?
       attr_accessor locale: String?
-    end
-    class Ideas2CreateRelayRequestParticipantsItem < ::Calendoro::Model
-      attr_accessor name: String?
-      attr_accessor email: String?
     end
     class Ideas2FairnessDto < ::Calendoro::Model
       attr_accessor event_type_id: String?
@@ -4619,9 +4723,6 @@ module Calendoro
       attr_accessor points: Integer?
       attr_accessor value: String?
     end
-    class IdeasPublicReceiptRequest < ::Calendoro::Model
-      attr_accessor token: String?
-    end
     class IdeasReceiptDto < ::Calendoro::Model
       attr_accessor receipt: String?
       attr_accessor claims: Calendoro::Models::IdeasReceiptDtoClaims?
@@ -4699,20 +4800,37 @@ module Calendoro
       attr_accessor bookings: String?
       attr_accessor status: String?
       attr_accessor error_code: String?
+      attr_accessor dry_run: bool?
       attr_accessor counts: Calendoro::Models::ImportsRunDtoCounts?
       attr_accessor notices: Array[Calendoro::Models::ImportsRunDtoNoticesItem]?
+      attr_accessor mapping: Array[Calendoro::Models::ImportsRunDtoMappingItem]?
       attr_accessor created_at: String?
       attr_accessor finished_at: String?
+      attr_accessor rolled_back_at: String?
     end
     class ImportsRunDtoCounts < ::Calendoro::Model
       attr_accessor event_types: Integer?
       attr_accessor schedules: Integer?
       attr_accessor bookings: Integer?
+      attr_accessor contacts: Integer?
+      attr_accessor routing_forms: Integer?
+      attr_accessor webhooks: Integer?
+      attr_accessor link_aliases: Integer?
       attr_accessor duplicates: Integer?
+      attr_accessor skipped: Integer?
       attr_accessor failed: Integer?
+    end
+    class ImportsRunDtoMappingItem < ::Calendoro::Model
+      attr_accessor kind: String?
+      attr_accessor source_id: String?
+      attr_accessor target_id: String?
+      attr_accessor source_url: String?
+      attr_accessor alias_path: String?
     end
     class ImportsRunDtoNoticesItem < ::Calendoro::Model
       attr_accessor row: Integer?
+      attr_accessor kind: String?
+      attr_accessor source_id: String?
       attr_accessor message: String?
     end
     class ImportsStartApiRequest < ::Calendoro::Model
@@ -4726,6 +4844,34 @@ module Calendoro
       attr_accessor time_zone: String?
       attr_accessor bookings: String?
       attr_accessor day_first: bool?
+    end
+    class ImportsV2Request < ::Calendoro::Model
+      attr_accessor source: String?
+      attr_accessor credentials: Calendoro::Models::ImportsV2RequestCredentials?
+      attr_accessor include: Array[String]?
+      attr_accessor bookings: Calendoro::Models::ImportsV2RequestBookings?
+      attr_accessor options: Calendoro::Models::ImportsV2RequestOptions?
+    end
+    class ImportsV2RequestBookings < ::Calendoro::Model
+      attr_accessor range: String?
+      attr_accessor from: String?
+    end
+    class ImportsV2RequestCredentials < ::Calendoro::Model
+      attr_accessor api_key: String?
+      attr_accessor user_id: String?
+      attr_accessor account_id: String?
+      attr_accessor oauth_connection_id: String?
+    end
+    class ImportsV2RequestOptions < ::Calendoro::Model
+      attr_accessor dry_run: bool?
+      attr_accessor notify: bool?
+      attr_accessor fire_webhooks: bool?
+      attr_accessor create_link_aliases: bool?
+    end
+    class ImportsV2StartDto < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor status: String?
+      attr_accessor dry_run: bool?
     end
     class InsightsCreateWrongAssignmentRequest < ::Calendoro::Model
       attr_accessor booking_id: String?
@@ -4924,6 +5070,36 @@ module Calendoro
       attr_accessor resolved_at: String?
       attr_accessor created_at: String?
     end
+    class LinkAliasBulkRequest < ::Calendoro::Model
+      attr_accessor aliases: Array[Calendoro::Models::LinkAliasCreate2]?
+    end
+    class LinkAliasCreate2 < ::Calendoro::Model
+      attr_accessor path: String?
+      attr_accessor target: Calendoro::Models::ParityPatchTestsQuery?
+      attr_accessor source: String?
+      attr_accessor preserve_query: bool?
+    end
+    class LinkAliasDto < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor url: String?
+      attr_accessor path: String?
+      attr_accessor target: Calendoro::Models::LinkAliasDtoTarget?
+      attr_accessor source: String?
+      attr_accessor preserve_query: bool?
+    end
+    class LinkAliasDtoTarget < ::Calendoro::Model
+      attr_accessor event_type_id: String?
+    end
+    class LinkAliasResolveDto < ::Calendoro::Model
+      attr_accessor username: String?
+      attr_accessor slug: String?
+      attr_accessor location: String?
+      attr_accessor params: Hash[String, String]?
+    end
+    class LinkAliasesBulkResponse < ::Calendoro::Model
+      attr_accessor data: Array[Calendoro::Models::LinkAliasDto]?
+      attr_accessor next_cursor: String?
+    end
     class LinksCreateRequest < ::Calendoro::Model
       attr_accessor event_type_id: String?
       attr_accessor label: String?
@@ -5023,7 +5199,7 @@ module Calendoro
     class LinksPublicBookingRequest < ::Calendoro::Model
       attr_accessor start_at: String?
       attr_accessor time_zone: String?
-      attr_accessor invitee: Calendoro::Models::Ideas2CreateRelayRequestParticipantsItem?
+      attr_accessor invitee: Calendoro::Models::PublicCreateBookingRequestInvitee?
       attr_accessor answers: Hash[String, String]?
       attr_accessor locale: String?
       attr_accessor trust: Calendoro::Models::PublicCreateBookingRequestTrust?
@@ -5244,6 +5420,8 @@ module Calendoro
       attr_accessor requires_confirmation: bool?
       attr_accessor recurrence: Calendoro::Models::EventTypeRecurrenceDto2?
       attr_accessor settings: Calendoro::Models::EventTypeSettingsDto2?
+      attr_accessor external_id: String?
+      attr_accessor metadata: Hash[String, untyped]?
     end
     class ManagedEventTypeLocksDto < ::Calendoro::Model
       attr_accessor kind: String?
@@ -5964,6 +6142,9 @@ module Calendoro
       attr_accessor email: String?
       attr_accessor tested_at: String?
     end
+    class ParityPatchTestsQuery < ::Calendoro::Model
+      attr_accessor event_type_id: String?
+    end
     class ParityPickSpotRequest < ::Calendoro::Model
       attr_accessor token: String?
       attr_accessor spot: String?
@@ -6142,6 +6323,9 @@ module Calendoro
     class ParityTriggerRunDto < ::Calendoro::Model
       attr_accessor assigned: Integer?
       attr_accessor skipped: Integer?
+    end
+    class ParityUnlockPageRequest < ::Calendoro::Model
+      attr_accessor password: String?
     end
     class ParityUploadFileRequest < ::Calendoro::Model
       attr_accessor email: String?
@@ -6360,6 +6544,37 @@ module Calendoro
     class PaymentsRefundRequest < ::Calendoro::Model
       attr_accessor amount_minor: Integer?
     end
+    class PlatformCreateTenantRequest < ::Calendoro::Model
+      attr_accessor external_id: String?
+      attr_accessor name: String?
+      attr_accessor time_zone: String?
+      attr_accessor owner: Calendoro::Models::CommercePaymentLinkCheckoutRequest?
+    end
+    class PlatformCreateTenantResponse < ::Calendoro::Model
+      attr_accessor access_token: String?
+      attr_accessor refresh_token: String?
+      attr_accessor expires_in: Integer?
+      attr_accessor organization_id: String?
+      attr_accessor user_id: String?
+      attr_accessor claim_url: String?
+    end
+    class PlatformListTenantsResponse < ::Calendoro::Model
+      attr_accessor data: Array[Calendoro::Models::PlatformTenantDto]?
+      attr_accessor next_cursor: String?
+    end
+    class PlatformTenantDto < ::Calendoro::Model
+      attr_accessor organization_id: String?
+      attr_accessor external_id: String?
+      attr_accessor name: String?
+      attr_accessor owner_user_id: String?
+      attr_accessor claimed: bool?
+      attr_accessor created_at: String?
+    end
+    class PlatformTokenPair < ::Calendoro::Model
+      attr_accessor access_token: String?
+      attr_accessor refresh_token: String?
+      attr_accessor expires_in: Integer?
+    end
     class PollBestDto < ::Calendoro::Model
       attr_accessor start_at: String?
       attr_accessor end_at: String?
@@ -6509,6 +6724,9 @@ module Calendoro
       attr_accessor end_at: String?
       attr_accessor time_zone: String?
       attr_accessor invitee: Calendoro::Models::BookingDtoInvitee?
+      attr_accessor external_id: String?
+      attr_accessor metadata: Hash[String, untyped]?
+      attr_accessor rsvp_status: String?
       attr_accessor answers: Hash[String, String]?
       attr_accessor answer_files: Hash[String, String]?
       attr_accessor location: untyped?
@@ -6551,7 +6769,7 @@ module Calendoro
     class PublicCreateBookingRequest < ::Calendoro::Model
       attr_accessor start_at: String?
       attr_accessor time_zone: String?
-      attr_accessor invitee: Calendoro::Models::CreateBookingRequestInvitee?
+      attr_accessor invitee: Calendoro::Models::PublicCreateBookingRequestInvitee?
       attr_accessor answers: Hash[String, String]?
       attr_accessor recurrence_count: Integer?
       attr_accessor duration_minutes: Integer?
@@ -6565,6 +6783,10 @@ module Calendoro
       attr_accessor page_access: String?
       attr_accessor reservation: String?
       attr_accessor dry_run: bool?
+    end
+    class PublicCreateBookingRequestInvitee < ::Calendoro::Model
+      attr_accessor name: String?
+      attr_accessor email: String?
     end
     class PublicCreateBookingRequestTrust < ::Calendoro::Model
       attr_accessor captcha_token: String?
@@ -8839,7 +9061,7 @@ module Calendoro
     class ServicesPublicBookingRequest < ::Calendoro::Model
       attr_accessor start_at: String?
       attr_accessor time_zone: String?
-      attr_accessor invitee: Calendoro::Models::CreateBookingRequestInvitee?
+      attr_accessor invitee: Calendoro::Models::PublicCreateBookingRequestInvitee?
       attr_accessor answers: Hash[String, String]?
       attr_accessor recurrence_count: Integer?
       attr_accessor duration_minutes: Integer?
@@ -9288,12 +9510,20 @@ module Calendoro
       attr_accessor cookie_text: String?
       attr_accessor privacy_url: String?
       attr_accessor privacy_text: String?
+      attr_accessor cmp_provider: String?
+      attr_accessor cmp_config: Hash[String, String]?
+      attr_accessor chat_provider: String?
+      attr_accessor chat_config: Hash[String, String]?
     end
     class TrustLegalDto2 < ::Calendoro::Model
       attr_accessor cookie_banner: bool?
       attr_accessor cookie_text: String?
       attr_accessor privacy_url: String?
       attr_accessor privacy_text: String?
+      attr_accessor cmp_provider: String?
+      attr_accessor cmp_config: Hash[String, String]?
+      attr_accessor chat_provider: String?
+      attr_accessor chat_config: Hash[String, String]?
     end
     class TrustListBlocklistResponse < ::Calendoro::Model
       attr_accessor data: Array[Calendoro::Models::TrustBlocklistEntryDto]?
@@ -9327,6 +9557,10 @@ module Calendoro
       attr_accessor cookie_text: String?
       attr_accessor privacy_url: String?
       attr_accessor privacy_text: String?
+      attr_accessor cmp_provider: String?
+      attr_accessor cmp_config: Hash[String, String]?
+      attr_accessor chat_provider: String?
+      attr_accessor chat_config: Hash[String, String]?
       attr_accessor organization: String?
     end
     class TrustPutLdapRequest < ::Calendoro::Model
@@ -9417,6 +9651,8 @@ module Calendoro
       attr_accessor recurrence: Calendoro::Models::EventTypeRecurrenceDto2?
       attr_accessor round_robin: Calendoro::Models::RoundRobinSettingsDto2?
       attr_accessor settings: Calendoro::Models::EventTypeSettingsDto2?
+      attr_accessor external_id: String?
+      attr_accessor metadata: Hash[String, untyped]?
     end
     class UpdatePollRequest < ::Calendoro::Model
       attr_accessor title: String?
@@ -9456,8 +9692,10 @@ module Calendoro
       attr_accessor payload_template: String?
       attr_accessor custom_headers: Hash[String, String]?
       attr_accessor version: String?
+      attr_accessor payload_format: String?
       attr_accessor user_ids: Array[String]?
       attr_accessor team_ids: Array[String]?
+      attr_accessor starting_soon_offsets_minutes: Array[Integer]?
     end
     class UserDto < ::Calendoro::Model
       attr_accessor id: String?
@@ -9764,6 +10002,19 @@ module Calendoro
       attr_accessor booking: Calendoro::Models::BookingDto?
       attr_accessor previous_start_at: String?
     end
+    class WebhookBookingStartingSoonEvent < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor type: String?
+      attr_accessor created_at: String?
+      attr_accessor data: Calendoro::Models::WebhookBookingStartingSoonEventData?
+      attr_accessor version: String?
+      attr_accessor booking_id: String?
+      attr_accessor event_type_id: String?
+    end
+    class WebhookBookingStartingSoonEventData < ::Calendoro::Model
+      attr_accessor booking: Calendoro::Models::BookingDto?
+      attr_accessor offset_minutes: Integer?
+    end
     class WebhookBookingUpdatedEvent < ::Calendoro::Model
       attr_accessor id: String?
       attr_accessor type: String?
@@ -9836,8 +10087,10 @@ module Calendoro
       attr_accessor payload_template: String?
       attr_accessor custom_header_names: Array[String]?
       attr_accessor version: String?
+      attr_accessor payload_format: String?
       attr_accessor user_ids: Array[String]?
       attr_accessor team_ids: Array[String]?
+      attr_accessor starting_soon_offsets_minutes: Array[Integer]?
     end
     class WebhookEventTypeCreatedEvent < ::Calendoro::Model
       attr_accessor id: String?
@@ -9862,6 +10115,60 @@ module Calendoro
       attr_accessor type: String?
       attr_accessor created_at: String?
       attr_accessor data: Calendoro::Models::EventTypeDto?
+      attr_accessor version: String?
+      attr_accessor booking_id: String?
+      attr_accessor event_type_id: String?
+    end
+    class WebhookExternalEventDeletedEvent < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor type: String?
+      attr_accessor created_at: String?
+      attr_accessor data: Calendoro::Models::WebhookExternalEventUpsertedEventData?
+      attr_accessor version: String?
+      attr_accessor booking_id: String?
+      attr_accessor event_type_id: String?
+    end
+    class WebhookExternalEventUpsertedEvent < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor type: String?
+      attr_accessor created_at: String?
+      attr_accessor data: Calendoro::Models::WebhookExternalEventUpsertedEventData?
+      attr_accessor version: String?
+      attr_accessor booking_id: String?
+      attr_accessor event_type_id: String?
+    end
+    class WebhookExternalEventUpsertedEventData < ::Calendoro::Model
+      attr_accessor external_id: String?
+      attr_accessor title: String?
+      attr_accessor start_at: String?
+      attr_accessor end_at: String?
+      attr_accessor all_day: bool?
+      attr_accessor status: String?
+      attr_accessor url: String?
+      attr_accessor kind: String?
+      attr_accessor blocks_availability: bool?
+    end
+    class WebhookImportCompletedEvent < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor type: String?
+      attr_accessor created_at: String?
+      attr_accessor data: Calendoro::Models::WebhookImportCompletedEventData?
+      attr_accessor version: String?
+      attr_accessor booking_id: String?
+      attr_accessor event_type_id: String?
+    end
+    class WebhookImportCompletedEventData < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor source: String?
+      attr_accessor dry_run: bool?
+      attr_accessor counts: Hash[String, Float]?
+      attr_accessor error_code: String?
+    end
+    class WebhookImportFailedEvent < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor type: String?
+      attr_accessor created_at: String?
+      attr_accessor data: Calendoro::Models::WebhookImportCompletedEventData?
       attr_accessor version: String?
       attr_accessor booking_id: String?
       attr_accessor event_type_id: String?
@@ -10014,6 +10321,22 @@ module Calendoro
       attr_accessor booking_id: String?
       attr_accessor event_type_id: String?
     end
+    class WebhookOccurrenceCancelledEvent < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor type: String?
+      attr_accessor created_at: String?
+      attr_accessor data: Calendoro::Models::WebhookOccurrenceCancelledEventData?
+      attr_accessor version: String?
+      attr_accessor booking_id: String?
+      attr_accessor event_type_id: String?
+    end
+    class WebhookOccurrenceCancelledEventData < ::Calendoro::Model
+      attr_accessor event_type_id: String?
+      attr_accessor occurrence_id: String?
+      attr_accessor start_at: String?
+      attr_accessor reason: String?
+      attr_accessor cancelled_bookings: Integer?
+    end
     class WebhookOutOfOfficeCreatedEvent < ::Calendoro::Model
       attr_accessor id: String?
       attr_accessor type: String?
@@ -10158,6 +10481,20 @@ module Calendoro
       attr_accessor correct_host_id: String?
       attr_accessor reason: String?
       attr_accessor form_id: String?
+    end
+    class WebhookSeatsChangedEvent < ::Calendoro::Model
+      attr_accessor id: String?
+      attr_accessor type: String?
+      attr_accessor created_at: String?
+      attr_accessor data: Calendoro::Models::WebhookSeatsChangedEventData?
+      attr_accessor version: String?
+      attr_accessor booking_id: String?
+      attr_accessor event_type_id: String?
+    end
+    class WebhookSeatsChangedEventData < ::Calendoro::Model
+      attr_accessor event_type_id: String?
+      attr_accessor occurrence_start_at: String?
+      attr_accessor seats_left: Integer?
     end
     class WebhookSecretResponse < ::Calendoro::Model
       attr_accessor endpoint: Calendoro::Models::WebhookEndpointDto?
@@ -10407,8 +10744,15 @@ module Calendoro
     def developer_list_request_logs_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::DeveloperRequestLogDto2, void]
     def developer_revoke_authorized_app: (*untyped, **untyped) -> Calendoro::Models::Ok
     def developer_trigger_event: (*untyped, **untyped) -> Calendoro::Models::DeveloperTriggerEventResponse
+    def developer_update_oauth_app: (*untyped, **untyped) -> Calendoro::Models::DeveloperOAuthAppDto
     def list_api_keys: (*untyped, **untyped) -> Calendoro::Models::ListApiKeysResponse
     def list_api_keys_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::ApiKeyDto, void]
+    def platform_claim: (*untyped, **untyped) -> Calendoro::Models::Ok
+    def platform_create_tenant: (*untyped, **untyped) -> Calendoro::Models::PlatformCreateTenantResponse
+    def platform_get_tenant: (*untyped, **untyped) -> Calendoro::Models::PlatformTenantDto
+    def platform_issue_tenant_tokens: (*untyped, **untyped) -> Calendoro::Models::PlatformTokenPair
+    def platform_list_tenants: (*untyped, **untyped) -> Calendoro::Models::PlatformListTenantsResponse
+    def platform_list_tenants_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::PlatformTenantDto, void]
     def revoke_api_key: (*untyped, **untyped) -> Calendoro::Models::Ok
     def surfaces_decide_agent_approval: (*untyped, **untyped) -> Calendoro::Models::SurfacesApprovalDto
     def surfaces_get_agent_policy: (*untyped, **untyped) -> Calendoro::Models::SurfacesAgentPolicyDto
@@ -10484,6 +10828,9 @@ module Calendoro
     def channels_list_apple_threads_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::ChannelsAppleThreadDto, void]
     def channels_put_apple: (*untyped, **untyped) -> Calendoro::Models::ChannelsAppleSettingsDto
     def channels_reply_apple: (*untyped, **untyped) -> Calendoro::Models::ChannelsAppleMessageDto
+  end
+  class Resources::Apps
+    def apps_hook_recent: (*untyped, **untyped) -> Calendoro::Models::AppsHookSamplesResponse
   end
   class Resources::AppsAndIntegrations
     def apps_create_channel: (*untyped, **untyped) -> Calendoro::Models::AppsChannelDto
@@ -10676,6 +11023,13 @@ module Calendoro
     def parity_list_movable_meetings_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::ParityMovableMeetingDto, void]
     def parity_move_meeting: (*untyped, **untyped) -> Calendoro::Models::Ok
     def parity_put_defense: (*untyped, **untyped) -> Calendoro::Models::ParityDefenseDto
+  end
+  class Resources::CalendarFeeds
+    def calendar_feeds_create: (*untyped, **untyped) -> Calendoro::Models::CalendarFeedDto
+    def calendar_feeds_delete: (*untyped, **untyped) -> Calendoro::Models::Ok
+    def calendar_feeds_list: (*untyped, **untyped) -> Calendoro::Models::CalendarFeedsListResponse
+    def calendar_feeds_list_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::CalendarFeedDto, void]
+    def calendar_feeds_rotate: (*untyped, **untyped) -> Calendoro::Models::CalendarFeedDto
   end
   class Resources::Calendars
     def authorize_calendar: (*untyped, **untyped) -> Calendoro::Models::AccountsSocialUrlDto
@@ -10993,6 +11347,9 @@ module Calendoro
   end
   class Resources::EventTypes
     def create_event_type: (*untyped, **untyped) -> Calendoro::Models::EventTypeDto
+    def crossly_cancel_occurrence: (*untyped, **untyped) -> Calendoro::Models::CrosslyCancelOccurrenceResponse
+    def crossly_list_occurrences: (*untyped, **untyped) -> Calendoro::Models::CrosslyListOccurrencesResponse
+    def crossly_list_occurrences_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::CrosslyOccurrenceDto, void]
     def delete_event_type: (*untyped, **untyped) -> Calendoro::Models::Ok
     def get_event_type: (*untyped, **untyped) -> Calendoro::Models::EventTypeDto
     def get_round_robin_state: (*untyped, **untyped) -> Calendoro::Models::GetRoundRobinStateResponse
@@ -11005,6 +11362,12 @@ module Calendoro
     def scheduling_bulk_update_event_types: (*untyped, **untyped) -> Calendoro::Models::ListEventTypesResponse
     def scheduling_translate_event_type: (*untyped, **untyped) -> Calendoro::Models::EventTypeDto
     def update_event_type: (*untyped, **untyped) -> Calendoro::Models::EventTypeDto
+  end
+  class Resources::ExternalEvents
+    def crossly_delete_external_event: (*untyped, **untyped) -> Calendoro::Models::Ok
+    def crossly_list_external_events: (*untyped, **untyped) -> Calendoro::Models::CrosslyListExternalEventsResponse
+    def crossly_list_external_events_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::CrosslyExternalEventDto, void]
+    def crossly_put_external_event: (*untyped, **untyped) -> Calendoro::Models::CrosslyExternalEventDto
   end
   class Resources::FollowUps
     def parity_get_followups: (*untyped, **untyped) -> Calendoro::Models::ParityFollowupsDto
@@ -11161,11 +11524,20 @@ module Calendoro
     def disconnect_domains_instagram: (*untyped, **untyped) -> Calendoro::Models::Ok
     def get_domains_branding: (*untyped, **untyped) -> Calendoro::Models::DomainsBrandingDto
     def get_domains_instagram: (*untyped, **untyped) -> Calendoro::Models::DomainsInstagramDto
+    def imports_commit: (*untyped, **untyped) -> Calendoro::Models::ImportsV2StartDto
+    def imports_create: (*untyped, **untyped) -> Calendoro::Models::ImportsV2StartDto
     def imports_get: (*untyped, **untyped) -> Calendoro::Models::ImportsRunDto
     def imports_list: (*untyped, **untyped) -> Calendoro::Models::ImportsListResponse
     def imports_list_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::ImportsRunDto, void]
+    def imports_rollback: (*untyped, **untyped) -> Calendoro::Models::ImportsRunDto
     def imports_start_api: (*untyped, **untyped) -> Calendoro::Models::ImportsRunDto
     def imports_upload_csv: (*untyped, **untyped) -> Calendoro::Models::ImportsRunDto
+    def link_aliases_bulk: (*untyped, **untyped) -> Calendoro::Models::LinkAliasesBulkResponse
+    def link_aliases_create: (*untyped, **untyped) -> Calendoro::Models::LinkAliasDto
+    def link_aliases_delete: (*untyped, **untyped) -> Calendoro::Models::Ok
+    def link_aliases_list: (*untyped, **untyped) -> Calendoro::Models::LinkAliasesBulkResponse
+    def link_aliases_list_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::LinkAliasDto, void]
+    def link_aliases_resolve: (*untyped, **untyped) -> Calendoro::Models::LinkAliasResolveDto
     def list_domains: (*untyped, **untyped) -> Calendoro::Models::ListDomainsResponse
     def list_domains_iter: (*untyped, **untyped) -> Enumerator[Calendoro::Models::DomainsCustomDomainDto, void]
     def managed_assign_member_role: (*untyped, **untyped) -> Calendoro::Models::Ok
@@ -11550,6 +11922,11 @@ module Calendoro
     def sms_inbox_reply: (*untyped, **untyped) -> Calendoro::Models::SmsInboxMessageDto
     def sms_list_inbox_threads: (*untyped, **untyped) -> Calendoro::Models::SmsListInboxThreadsResponse
     def sms_put_legal_disclaimer: (*untyped, **untyped) -> Calendoro::Models::SmsLegalDisclaimerDto
+  end
+  class Resources::Search
+    def apps_search_bookings: (*untyped, **untyped) -> Calendoro::Models::OrgsGroupMeetingsResponse
+    def apps_search_contacts: (*untyped, **untyped) -> Calendoro::Models::AppsSearchContactsResponse
+    def apps_search_event_types: (*untyped, **untyped) -> Calendoro::Models::ListEventTypesResponse
   end
   class Resources::SecurityAndCompliance
     def accounts_get_organization_policy: (*untyped, **untyped) -> Calendoro::Models::AccountsOrgPolicy

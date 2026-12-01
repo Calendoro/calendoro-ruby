@@ -30,7 +30,7 @@ module Calendoro
       #
       # Saves a reusable email template. Variables in double braces are filled from the booking.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def ai_create_email_template(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/ai/email-templates', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'AiEmailTemplateDto')
       end
@@ -48,7 +48,7 @@ module Calendoro
       #
       # Allows the time once (booking it outside normal availability) or declines it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def ai_decide_exception_request(id, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/ai/exceptions/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'AiExceptionRequestDto2')
       end
@@ -66,7 +66,7 @@ module Calendoro
       #
       # Deletes one of the caller's email templates.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def ai_delete_email_template(id, timeout: nil)
         @c.request(:delete, '/v1/ai/email-templates/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -84,7 +84,7 @@ module Calendoro
       #
       # Drops a follow-up draft without sending it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def ai_discard_followup_draft(id, timeout: nil)
         @c.request(:delete, '/v1/ai/followups/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -93,7 +93,7 @@ module Calendoro
       #
       # Writes a template subject and body from a short description of what the email is for.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `ai:use` scope.
       def ai_draft_email_template(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/ai/email-templates/draft', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'AiDraftTemplateResponse')
       end
@@ -102,7 +102,7 @@ module Calendoro
       #
       # Returns the organization's own email domain for the assistant, if any, and whether its MX record is verified.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def ai_get_agent_domain(timeout: nil)
         @c.request(:get, '/v1/ai/agent-domain', path_params: {  }, query: {  }, timeout: timeout, type: 'AiAgentDomainDto')
       end
@@ -111,7 +111,7 @@ module Calendoro
       #
       # Returns the caller's scheduling assistant name, follow-up nudges, all-party agreement, SMS phone, follow-up drafts and the address people copy in.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def ai_get_assist_settings(timeout: nil)
         @c.request(:get, '/v1/ai/assist-settings', path_params: {  }, query: {  }, timeout: timeout, type: 'AiAssistSettingsDto')
       end
@@ -129,7 +129,7 @@ module Calendoro
       #
       # Returns the caller's email agent address and status.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def ai_get_email_agent(timeout: nil)
         @c.request(:get, '/v1/ai/email-agent', path_params: {  }, query: {  }, timeout: timeout, type: 'AiEmailAgentDto')
       end
@@ -156,7 +156,7 @@ module Calendoro
       #
       # Returns voice booking settings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def ai_get_voice_settings(timeout: nil)
         @c.request(:get, '/v1/ai/voice-settings', path_params: {  }, query: {  }, timeout: timeout, type: 'AiVoiceSettingsDto')
       end
@@ -188,7 +188,7 @@ module Calendoro
       #
       # Lists messages the email agent handled.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def ai_list_email_messages(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/ai/email-agent/messages', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'AiListEmailMessagesResponse')
       end
@@ -202,7 +202,7 @@ module Calendoro
       #
       # Lists the caller's reusable email templates.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def ai_list_email_templates(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/ai/email-templates', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'AiListEmailTemplatesResponse')
       end
@@ -216,7 +216,7 @@ module Calendoro
       #
       # Lists times the assistant could not book because they break the caller's availability, waiting for the caller to allow or decline.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def ai_list_exception_requests(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/ai/exceptions', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'AiListExceptionRequestsResponse')
       end
@@ -230,7 +230,7 @@ module Calendoro
       #
       # Lists AI-written follow-up emails waiting for review after the caller's meetings, with how confident the AI was.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def ai_list_followup_drafts(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/ai/followups', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'AiListFollowupDraftsResponse')
       end
@@ -290,7 +290,7 @@ module Calendoro
       #
       # Sets the organization's own domain for the assistant's address. Needs organization admin rights.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def ai_put_agent_domain(body, timeout: nil)
         @c.request(:put, '/v1/ai/agent-domain', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'AiAgentDomainDto')
       end
@@ -299,7 +299,7 @@ module Calendoro
       #
       # Changes the caller's assistant settings. The SMS phone must be a number the caller already verified.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def ai_put_assist_settings(body, timeout: nil)
         @c.request(:put, '/v1/ai/assist-settings', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'AiAssistSettingsDto')
       end
@@ -308,7 +308,7 @@ module Calendoro
       #
       # Changes voice booking settings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def ai_put_voice_settings(body, timeout: nil)
         @c.request(:put, '/v1/ai/voice-settings', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'AiVoiceSettingsDto')
       end
@@ -326,7 +326,7 @@ module Calendoro
       #
       # Sends a follow-up draft, optionally with an edited subject and body.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def ai_send_followup_draft(id, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/ai/followups/{id}/send', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'AiFollowupDraftDto')
       end
@@ -344,7 +344,7 @@ module Calendoro
       #
       # Creates published event types from a short description of the caller's work. Without a live AI model, sensible defaults are used.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `ai:use` scope.
       def ai_setup_generate(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/ai/setup', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'AiSetupResponse')
       end
@@ -353,7 +353,7 @@ module Calendoro
       #
       # Turns the email agent on or off.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def ai_update_email_agent(body, timeout: nil)
         @c.request(:put, '/v1/ai/email-agent', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'AiEmailAgentDto')
       end
@@ -362,7 +362,7 @@ module Calendoro
       #
       # Changes one of the caller's email templates.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def ai_update_email_template(id, body, timeout: nil)
         @c.request(:put, '/v1/ai/email-templates/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'AiEmailTemplateDto')
       end
@@ -389,7 +389,7 @@ module Calendoro
       #
       # Checks the domain's MX record points at Calendoro's inbound mail servers.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def ai_verify_agent_domain(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/ai/agent-domain/verify', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AiAgentDomainDto')
       end
@@ -432,7 +432,7 @@ module Calendoro
       #
       # Creates an OAuth 2.1 client with redirect URIs and allowed scopes. The client secret is returned once.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def developer_create_oauth_app(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/developer/oauth-apps', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'DeveloperCreateOAuthAppResponse')
       end
@@ -473,7 +473,7 @@ module Calendoro
       #
       # Lists the OAuth apps registered by this organization.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def developer_list_oauth_apps(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/developer/oauth-apps', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'DeveloperListOAuthAppsResponse')
       end
@@ -517,6 +517,15 @@ module Calendoro
         @c.request(:post, '/v1/developer/events/trigger', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'DeveloperTriggerEventResponse')
       end
 
+      # Update an OAuth app
+      #
+      # Turns platform tenant creation on or off for a confidential app. Needs the `platform:tenants` scope on the app.
+      #
+      # Needs a user session; API keys and OAuth tokens are refused.
+      def developer_update_oauth_app(id, body, timeout: nil)
+        @c.request(:patch, '/v1/developer/oauth-apps/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'DeveloperOAuthAppDto')
+      end
+
       # List API keys
       #
       # Lists the caller's keys with name, prefix, scopes, expiry and last use. The secret itself is never returned.
@@ -529,6 +538,56 @@ module Calendoro
       # Enumerates every item of #list_api_keys, fetching pages as needed.
       def list_api_keys_iter(cursor: nil, limit: nil, timeout: nil)
         @c.paginate(:get, '/v1/api-keys', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ApiKeyDto')
+      end
+
+      # Claim an organization
+      #
+      # Signed in as the owner the app named, spends a claim link so the owner takes over the organization. The email is then marked verified.
+      #
+      # Needs a user session; API keys and OAuth tokens are refused.
+      def platform_claim(token, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/public/claims/{token}', path_params: { 'token' => token }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
+      end
+
+      # Create a customer organization
+      #
+      # For an OAuth app with a client-credentials token: creates an organization and its passwordless owner, grants the app access as that owner and returns the token pair plus a 30-day one-time `claimUrl`. `externalId` is unique per app (409 carries the existing `organizationId`).
+      #
+      # Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+      def platform_create_tenant(body, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/platform/tenants', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'PlatformCreateTenantResponse')
+      end
+
+      # Get an organization this app created
+      #
+      # Returns one organization created by the calling app.
+      #
+      # Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+      def platform_get_tenant(id, timeout: nil)
+        @c.request(:get, '/v1/platform/tenants/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'PlatformTenantDto')
+      end
+
+      # Re-issue an organization's tokens
+      #
+      # Revokes the app's earlier tokens for the organization's owner and returns a new access and refresh token.
+      #
+      # Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+      def platform_issue_tenant_tokens(id, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/platform/tenants/{id}/tokens', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'PlatformTokenPair')
+      end
+
+      # List the organizations this app created
+      #
+      # Lists only organizations created by the calling app, optionally by `externalId`.
+      #
+      # Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+      def platform_list_tenants(external_id: nil, cursor: nil, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/platform/tenants', path_params: {  }, query: { 'externalId' => external_id, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'PlatformListTenantsResponse')
+      end
+
+      # Enumerates every item of #platform_list_tenants, fetching pages as needed.
+      def platform_list_tenants_iter(external_id: nil, cursor: nil, limit: nil, timeout: nil)
+        @c.paginate(:get, '/v1/platform/tenants', path_params: {  }, query: { 'externalId' => external_id, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'PlatformTenantDto')
       end
 
       # Revoke an API key
@@ -562,7 +621,7 @@ module Calendoro
       #
       # Returns the MCP endpoint URL and the tools it offers, with the scope each one needs.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def surfaces_get_mcp_info(timeout: nil)
         @c.request(:get, '/v1/surfaces/mcp', path_params: {  }, query: {  }, timeout: timeout, type: 'SurfacesMcpInfoDto')
       end
@@ -619,7 +678,7 @@ module Calendoro
       #
       # Returns email verification, two-factor and related security state for the signed-in user, as the account settings page shows them.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def accounts_get(timeout: nil)
         @c.request(:get, '/v1/account', path_params: {  }, query: {  }, timeout: timeout, type: 'AccountsDto')
       end
@@ -691,7 +750,7 @@ module Calendoro
       #
       # Returns operator announcements that should be shown to signed-in users right now.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def admin_active_announcements(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/announcements', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'AdminActiveAnnouncementsResponse')
       end
@@ -714,7 +773,7 @@ module Calendoro
       #
       # Returns the signed-in user's interface and email language.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def get_domains_locale(timeout: nil)
         @c.request(:get, '/v1/users/me/locale', path_params: {  }, query: {  }, timeout: timeout, type: 'DomainsLocaleDto')
       end
@@ -723,7 +782,7 @@ module Calendoro
       #
       # Returns the signed-in user: id, email, name, username and time zone. API keys should use GET /v1/me instead.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def get_me(timeout: nil)
         @c.request(:get, '/v1/users/me', path_params: {  }, query: {  }, timeout: timeout, type: 'UserDto')
       end
@@ -732,7 +791,7 @@ module Calendoro
       #
       # Returns which first-run steps the signed-in user has finished.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def marketing_get_onboarding(timeout: nil)
         @c.request(:get, '/v1/onboarding', path_params: {  }, query: {  }, timeout: timeout, type: 'MarketingOnboardingDto')
       end
@@ -741,7 +800,7 @@ module Calendoro
       #
       # Records which first-run steps the signed-in user has finished or dismissed.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def marketing_put_onboarding(body, timeout: nil)
         @c.request(:put, '/v1/onboarding', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'MarketingOnboardingDto')
       end
@@ -773,7 +832,7 @@ module Calendoro
       #
       # Sets the signed-in user's interface and email language.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def update_domains_locale(body, timeout: nil)
         @c.request(:put, '/v1/users/me/locale', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'DomainsLocaleDto')
       end
@@ -782,7 +841,7 @@ module Calendoro
       #
       # Changes the signed-in user's name, username or default time zone. Changing the username changes their booking links.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def update_me(body, timeout: nil)
         @c.request(:patch, '/v1/users/me', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'UserDto')
       end
@@ -896,7 +955,7 @@ module Calendoro
       #
       # Removes a host no-show record.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def insights_clear_host_no_show(id, timeout: nil)
         @c.request(:delete, '/v1/insights/host-no-shows/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -905,7 +964,7 @@ module Calendoro
       #
       # Reports a meeting that went to the wrong person, feeding routing review.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `routing:write` scope.
       def insights_create_wrong_assignment(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/insights/wrong-assignments', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'InsightsWrongAssignmentDto')
       end
@@ -1019,7 +1078,7 @@ module Calendoro
       #
       # Closes a report after review.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `routing:write` scope.
       def insights_resolve_wrong_assignment(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/insights/wrong-assignments/{id}/resolve', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'InsightsWrongAssignmentDto')
       end
@@ -1028,7 +1087,7 @@ module Calendoro
       #
       # Records that the host missed a meeting.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def insights_set_host_no_show(id, timeout: nil)
         @c.request(:put, '/v1/insights/host-no-shows/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -1046,7 +1105,7 @@ module Calendoro
       #
       # Turns post-meeting feedback emails on or off and sets their wording.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def insights_update_settings(body, timeout: nil)
         @c.request(:put, '/v1/insights/settings', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'InsightsSettingsDto')
       end
@@ -1062,7 +1121,7 @@ module Calendoro
       #
       # Stops taking conversations for the organization's business id. Past messages stay in the inbox.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_delete_apple(timeout: nil)
         @c.request(:delete, '/v1/channels/apple', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -1071,7 +1130,7 @@ module Calendoro
       #
       # Whether this server has a messaging service provider for Apple Messages for Business, the organization's business id, auto-reply and the provider webhook URL.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_get_apple(timeout: nil)
         @c.request(:get, '/v1/channels/apple', path_params: {  }, query: {  }, timeout: timeout, type: 'ChannelsAppleSettingsDto')
       end
@@ -1080,7 +1139,7 @@ module Calendoro
       #
       # The messages of one conversation, oldest first. Opening it marks it read.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_get_apple_thread(conversation_id, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/apple/threads/{conversationId}', path_params: { 'conversationId' => conversation_id }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsGetAppleThreadResponse')
       end
@@ -1094,7 +1153,7 @@ module Calendoro
       #
       # Conversations customers started, newest first, with the last message and unread count.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_list_apple_threads(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/apple/threads', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsListAppleThreadsResponse')
       end
@@ -1108,7 +1167,7 @@ module Calendoro
       #
       # Saves the organization's Apple Messages for Business id and the auto-reply sent when a customer starts a conversation (typically a booking link). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_put_apple(body, timeout: nil)
         @c.request(:put, '/v1/channels/apple', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ChannelsAppleSettingsDto')
       end
@@ -1117,9 +1176,25 @@ module Calendoro
       #
       # Sends a reply through the provider into a conversation the customer started; businesses can't write first. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_reply_apple(conversation_id, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/apple/threads/{conversationId}', path_params: { 'conversationId' => conversation_id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsAppleMessageDto')
+      end
+
+    end
+
+    class Apps
+      def initialize(client)
+        @c = client
+      end
+
+      # Recent payloads of an event
+      #
+      # Returns up to `limit` (1 to 25) of the newest real payloads of one event in exactly the REST hook body shape, newest first, or one sample when there are none. Zapier and similar tools use it for sample data and polling.
+      #
+      # Needs a session, or an API key or OAuth token with the `webhooks:read` scope.
+      def apps_hook_recent(event, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/apps/hooks/recent/{event}', path_params: { 'event' => event }, query: { 'limit' => limit }, timeout: timeout, type: 'AppsHookSamplesResponse')
       end
 
     end
@@ -1169,7 +1244,7 @@ module Calendoro
       #
       # Removes the caller's weather feed; calendars subscribed to it stop getting forecasts.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def apps_delete_weather(timeout: nil)
         @c.request(:delete, '/v1/apps/weather', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -1201,7 +1276,7 @@ module Calendoro
       #
       # Returns the caller's place and the private calendar feed URL with the daily forecast for it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def apps_get_weather(timeout: nil)
         @c.request(:get, '/v1/apps/weather', path_params: {  }, query: {  }, timeout: timeout, type: 'AppsWeatherDto')
       end
@@ -1210,7 +1285,7 @@ module Calendoro
       #
       # Finds GIFs to show on an event type's booking confirmation. Needs GIPHY_API_KEY on the server.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def apps_giphy_search(q:, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/apps/giphy/search', path_params: {  }, query: { 'q' => q, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'AppsGiphySearchResponse')
       end
@@ -1312,7 +1387,7 @@ module Calendoro
       #
       # Sets the place and units of the caller's weather feed. The feed URL stays the same.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def apps_put_weather(body, timeout: nil)
         @c.request(:put, '/v1/apps/weather', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'AppsWeatherDto')
       end
@@ -1374,7 +1449,7 @@ module Calendoro
 
       # Subscribe a REST hook
       #
-      # Subscribes a URL to a booking event, for Zapier-style tools.
+      # Subscribes a URL to any webhook catalog event, for Zapier-style tools. A 410 from the URL unsubscribes it.
       #
       # Needs a session, or an API key or OAuth token with the `webhooks:write` scope.
       def apps_subscribe_hook(body, idempotency_key: nil, timeout: nil)
@@ -1421,7 +1496,7 @@ module Calendoro
       #
       # Searches places by name (Open-Meteo geocoding).
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def apps_weather_places(q:, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/apps/weather/places', path_params: {  }, query: { 'q' => q, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'AppsWeatherPlacesResponse')
       end
@@ -1435,7 +1510,7 @@ module Calendoro
       #
       # Checks the texted code and saves the number.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def confirm_sms_phone_verification(id, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/sms/phone/verifications/{id}/confirm', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'SmsMyPhoneDto')
       end
@@ -1535,7 +1610,7 @@ module Calendoro
       #
       # Returns the signed-in user's verified number.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def get_sms_my_phone(timeout: nil)
         @c.request(:get, '/v1/sms/phone', path_params: {  }, query: {  }, timeout: timeout, type: 'SmsMyPhoneDto')
       end
@@ -1590,7 +1665,7 @@ module Calendoro
       #
       # Texts a code to prove the signed-in user's number.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def start_sms_phone_verification(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/sms/phone/verifications', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'SmsVerificationDto')
       end
@@ -1615,7 +1690,7 @@ module Calendoro
       #
       # Saves how an executive likes meetings booked, shown to their assistant when booking on their behalf. Either side of the link can edit it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def hostops_put_assistant_profile(principal_id, assistant_id, body, timeout: nil)
         @c.request(:put, '/v1/assistants/{principalId}/{assistantId}', path_params: { 'principalId' => principal_id, 'assistantId' => assistant_id }, query: {  }, timeout: timeout, body: body, type: 'HostopsAssistantDto')
       end
@@ -1908,7 +1983,7 @@ module Calendoro
       #
       # Lets one person act on another person's calendar, for example to book on their behalf.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def hostops_add_assistant(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/assistants', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'HostopsAssistantDto')
       end
@@ -1917,7 +1992,7 @@ module Calendoro
       #
       # Blocks a period for a host and can forward their bookings to a colleague. Sends the out_of_office.created webhook event.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
       def hostops_create_out_of_office(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/out-of-office', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'HostopsOutOfOfficeSavedDto')
       end
@@ -1926,7 +2001,7 @@ module Calendoro
       #
       # Removes an out-of-office period and reopens those times. Sends out_of_office.deleted.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
       def hostops_delete_out_of_office(id, timeout: nil)
         @c.request(:delete, '/v1/out-of-office/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -1935,7 +2010,7 @@ module Calendoro
       #
       # Lists who may book and manage meetings on behalf of whom.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def hostops_list_assistants(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/assistants', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'HostopsListAssistantsResponse')
       end
@@ -1963,7 +2038,7 @@ module Calendoro
       #
       # Ends an assistant's right to act for this person.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def hostops_remove_assistant(principal_id, assistant_id, timeout: nil)
         @c.request(:delete, '/v1/assistants/{principalId}/{assistantId}', path_params: { 'principalId' => principal_id, 'assistantId' => assistant_id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -1981,7 +2056,7 @@ module Calendoro
       #
       # Changes the dates or forwarding of an out-of-office period. Sends out_of_office.updated.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
       def hostops_update_out_of_office(id, body, timeout: nil)
         @c.request(:put, '/v1/out-of-office/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'HostopsOutOfOfficeSavedDto')
       end
@@ -2022,7 +2097,7 @@ module Calendoro
       #
       # From startDate to endDate (inclusive) the caller's weekly hours and date overrides are read in timeZone instead of the schedule's own. Overlapping trips are refused.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def scheduling_create_travel(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/travel-schedules', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'SchedulingTravelDto')
       end
@@ -2031,7 +2106,7 @@ module Calendoro
       #
       # Deletes a trip; those dates follow the schedule's own time zone again.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def scheduling_delete_travel(id, timeout: nil)
         @c.request(:delete, '/v1/travel-schedules/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -2040,7 +2115,7 @@ module Calendoro
       #
       # Lists the caller's trips: dates when their working hours follow another time zone.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def scheduling_list_travel(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/travel-schedules', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'SchedulingListTravelResponse')
       end
@@ -2070,7 +2145,7 @@ module Calendoro
       #
       # Returns the caller's book-over title rules, time-block title, break after meetings, #nosync tag, reminders and colour for created events, offered-time holds and weekly stats setting.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def calsync_get_avail_prefs(timeout: nil)
         @c.request(:get, '/v1/calendar-ai/prefs', path_params: {  }, query: {  }, timeout: timeout, type: 'CalsyncAvailPrefsDto')
       end
@@ -2079,7 +2154,7 @@ module Calendoro
       #
       # Returns the caller's bookings, habit and task blocks, focus time and calendar events for one week. Habit and task blocks in the future are movable.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def calsync_get_planner(week_start: nil, timeout: nil)
         @c.request(:get, '/v1/calendar-ai/planner', path_params: {  }, query: { 'weekStart' => week_start }, timeout: timeout, type: 'CalsyncPlannerDto')
       end
@@ -2088,7 +2163,7 @@ module Calendoro
       #
       # Returns the organization's meeting rules: longest meeting, video link required, earliest and latest times, no weekends.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def calsync_get_quality_rules(timeout: nil)
         @c.request(:get, '/v1/calendar-ai/quality-rules', path_params: {  }, query: {  }, timeout: timeout, type: 'CalsyncQualityRulesDto')
       end
@@ -2097,7 +2172,7 @@ module Calendoro
       #
       # Returns minutes in bookings, other calendar meetings, focus time and habits for one week; with team=true, every member's totals (needs analytics access).
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def calsync_get_stats(week_start: nil, team: nil, timeout: nil)
         @c.request(:get, '/v1/calendar-ai/stats', path_params: {  }, query: { 'weekStart' => week_start, 'team' => team }, timeout: timeout, type: 'CalsyncStatsDto')
       end
@@ -2106,7 +2181,7 @@ module Calendoro
       #
       # Lists problems in the caller's next 7 days of bookings and calendar events: conflicts, missing video links, pending confirmations and broken organization rules.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def calsync_list_quality_checks(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calendar-ai/quality-checks', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalsyncListQualityChecksResponse')
       end
@@ -2120,7 +2195,7 @@ module Calendoro
       #
       # Moves one future habit or task block to a new start, keeping its length, and moves its calendar event with it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def calsync_planner_move(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calendar-ai/planner/move', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -2129,7 +2204,7 @@ module Calendoro
       #
       # Changes any of the caller's availability rules. Title rules and time blocks read event titles from push-synced Google and Microsoft calendars; the rest apply to every calendar.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def calsync_put_avail_prefs(body, timeout: nil)
         @c.request(:put, '/v1/calendar-ai/prefs', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'CalsyncAvailPrefsDto')
       end
@@ -2138,7 +2213,7 @@ module Calendoro
       #
       # Sets the organization's meeting rules. Needs organization admin rights.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def calsync_put_quality_rules(body, timeout: nil)
         @c.request(:put, '/v1/calendar-ai/quality-rules', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'CalsyncQualityRulesDto')
       end
@@ -2181,7 +2256,7 @@ module Calendoro
       #
       # Returns the organization's plan, seats, usage and renewal date.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def billing_get_overview(timeout: nil)
         @c.request(:get, '/v1/billing', path_params: {  }, query: {  }, timeout: timeout, type: 'BillingOverviewDto')
       end
@@ -2190,7 +2265,7 @@ module Calendoro
       #
       # Lists invoices for the organization's own Calendoro subscription.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def billing_list_invoices(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/billing/invoices', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'BillingListInvoicesResponse')
       end
@@ -2420,13 +2495,13 @@ module Calendoro
       # Lists bookings newest first with filters for status and time range. Cursor paginated: pass the previous page's nextCursor as cursor.
       #
       # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
-      def list_bookings(status: nil, from: nil, to: nil, cursor: nil, limit: nil, order: nil, event_type_id: nil, q: nil, timeout: nil)
-        @c.request(:get, '/v1/bookings', path_params: {  }, query: { 'status' => status, 'from' => from, 'to' => to, 'cursor' => cursor, 'limit' => limit, 'order' => order, 'eventTypeId' => event_type_id, 'q' => q }, timeout: timeout, type: 'ListBookingsResponse')
+      def list_bookings(status: nil, from: nil, to: nil, cursor: nil, limit: nil, order: nil, event_type_id: nil, q: nil, external_id: nil, metadata: nil, timeout: nil)
+        @c.request(:get, '/v1/bookings', path_params: {  }, query: { 'status' => status, 'from' => from, 'to' => to, 'cursor' => cursor, 'limit' => limit, 'order' => order, 'eventTypeId' => event_type_id, 'q' => q, 'externalId' => external_id, 'metadata' => metadata }, timeout: timeout, type: 'ListBookingsResponse')
       end
 
       # Enumerates every item of #list_bookings, fetching pages as needed.
-      def list_bookings_iter(status: nil, from: nil, to: nil, cursor: nil, limit: nil, order: nil, event_type_id: nil, q: nil, timeout: nil)
-        @c.paginate(:get, '/v1/bookings', path_params: {  }, query: { 'status' => status, 'from' => from, 'to' => to, 'cursor' => cursor, 'limit' => limit, 'order' => order, 'eventTypeId' => event_type_id, 'q' => q }, timeout: timeout, type: 'BookingDto')
+      def list_bookings_iter(status: nil, from: nil, to: nil, cursor: nil, limit: nil, order: nil, event_type_id: nil, q: nil, external_id: nil, metadata: nil, timeout: nil)
+        @c.paginate(:get, '/v1/bookings', path_params: {  }, query: { 'status' => status, 'from' => from, 'to' => to, 'cursor' => cursor, 'limit' => limit, 'order' => order, 'eventTypeId' => event_type_id, 'q' => q, 'externalId' => external_id, 'metadata' => metadata }, timeout: timeout, type: 'BookingDto')
       end
 
       # List note presets
@@ -2479,7 +2554,7 @@ module Calendoro
       #
       # Saves the current bookings-list filters under a name, for the caller only.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def scheduling_create_filter_view(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/booking-views', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'SchedulingFilterViewDto')
       end
@@ -2488,7 +2563,7 @@ module Calendoro
       #
       # Removes one of the caller's saved bookings-list views.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def scheduling_delete_filter_view(id, timeout: nil)
         @c.request(:delete, '/v1/booking-views/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -2520,7 +2595,7 @@ module Calendoro
       #
       # Lists the caller's saved bookings-list filters (tab, event type and search text).
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def scheduling_list_filter_views(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/booking-views', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'SchedulingListFilterViewsResponse')
       end
@@ -2573,7 +2648,7 @@ module Calendoro
       #
       # Returns the caller's no-meeting days, travel time, Slack status setting and email language.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def parity_get_defense(timeout: nil)
         @c.request(:get, '/v1/parity/defense', path_params: {  }, query: {  }, timeout: timeout, type: 'ParityDefenseDto')
       end
@@ -2582,7 +2657,7 @@ module Calendoro
       #
       # Returns the invites Calendoro declined for the caller, and why.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def parity_list_declined_invites(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/declined-invites', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListDeclinedInvitesResponse')
       end
@@ -2596,7 +2671,7 @@ module Calendoro
       #
       # Lists meetings in the next week that have no video link yet or still wait for the caller's confirmation.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def parity_list_meeting_checks(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/meeting-checks', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListMeetingChecksResponse')
       end
@@ -2610,7 +2685,7 @@ module Calendoro
       #
       # Returns meetings the caller organizes that sit on protected time, with a suggested new time inside their working hours. Nothing moves on its own.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def parity_list_movable_meetings(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/movable-meetings', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListMovableMeetingsResponse')
       end
@@ -2624,7 +2699,7 @@ module Calendoro
       #
       # Moves one meeting on the caller's calendar, or with series set its whole recurring series by the same amount on the same day. Works on Google, Microsoft, CalDAV/iCloud (servers with implicit scheduling tell attendees) and Exchange. The calendar provider tells the attendees.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_move_meeting(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/movable-meetings/move', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -2633,9 +2708,57 @@ module Calendoro
       #
       # Sets the caller's no-meeting days and travel time, which limit offered slots at once, plus Slack status and email language.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def parity_put_defense(body, timeout: nil)
         @c.request(:put, '/v1/parity/defense', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ParityDefenseDto')
+      end
+
+    end
+
+    class CalendarFeeds
+      def initialize(client)
+        @c = client
+      end
+
+      # Create a calendar feed
+      #
+      # Creates a secret .ics URL that calendar apps can subscribe to, covering your bookings, the organization's or chosen event types, from pastDays back to futureDays ahead. The URL is returned once.
+      #
+      # Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+      def calendar_feeds_create(body, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/calendar-feeds', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalendarFeedDto')
+      end
+
+      # Delete a calendar feed
+      #
+      # Deletes the feed; its URL answers 404 from then on.
+      #
+      # Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+      def calendar_feeds_delete(id, timeout: nil)
+        @c.request(:delete, '/v1/calendar-feeds/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
+      end
+
+      # List calendar feeds
+      #
+      # Lists the organization's subscribe-by-URL calendar feeds with their scope, window and when each was last fetched. The feed URLs themselves are shown only when created or rotated.
+      #
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
+      def calendar_feeds_list(cursor: nil, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/calendar-feeds', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalendarFeedsListResponse')
+      end
+
+      # Enumerates every item of #calendar_feeds_list, fetching pages as needed.
+      def calendar_feeds_list_iter(cursor: nil, limit: nil, timeout: nil)
+        @c.paginate(:get, '/v1/calendar-feeds', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalendarFeedDto')
+      end
+
+      # Rotate a calendar feed URL
+      #
+      # Issues a new secret URL for the feed. The old URL stops working immediately, so subscribers must re-subscribe.
+      #
+      # Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+      def calendar_feeds_rotate(id, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/calendar-feeds/{id}/rotate', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'CalendarFeedDto')
       end
 
     end
@@ -2658,7 +2781,7 @@ module Calendoro
       #
       # Connects a CalDAV server with its URL and credentials. The credential is stored encrypted and never returned.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_connect_caldav(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/connections/caldav', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalendarConnectionDto')
       end
@@ -2667,7 +2790,7 @@ module Calendoro
       #
       # Connects an on-premises Exchange mailbox through Exchange Web Services.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_connect_ews(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/connections/ews', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalendarConnectionDto')
       end
@@ -2676,7 +2799,7 @@ module Calendoro
       #
       # Connects iCloud with an Apple ID and an app-specific password, which is never returned.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_connect_icloud(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/connections/icloud', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalendarConnectionDto')
       end
@@ -2685,7 +2808,7 @@ module Calendoro
       #
       # Adds a read-only ICS URL whose events block availability. Bookings cannot be written to it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_connect_ics(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/connections/ics', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalendarConnectionDto')
       end
@@ -2694,7 +2817,7 @@ module Calendoro
       #
       # Adds a rule that decides whether matching calendar events block availability.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_create_block_rule(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/block-rules', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalconnectBlockRuleDto')
       end
@@ -2703,7 +2826,7 @@ module Calendoro
       #
       # Removes a block rule; matching events go back to the default busy handling.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_delete_block_rule(id, timeout: nil)
         @c.request(:delete, '/v1/calconnect/block-rules/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -2712,7 +2835,7 @@ module Calendoro
       #
       # Removes a delegation and the access it granted to members' calendars.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_delete_delegation(id, timeout: nil)
         @c.request(:delete, '/v1/calconnect/delegations/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -2721,7 +2844,7 @@ module Calendoro
       #
       # Reports how recent fetches of an ICS subscription went, to diagnose a feed that stopped blocking times.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calconnect_ics_report(id, timeout: nil)
         @c.request(:get, '/v1/calconnect/connections/{id}/ics-report', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'CalconnectIcsReportDto')
       end
@@ -2730,7 +2853,7 @@ module Calendoro
       #
       # Lists rules that decide which calendar events count as busy.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calconnect_list_block_rules(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calconnect/block-rules', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalconnectListBlockRulesResponse')
       end
@@ -2744,7 +2867,7 @@ module Calendoro
       #
       # Lists organization-level calendar delegations from Google Workspace or Microsoft 365.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calconnect_list_delegations(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calconnect/delegations', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalconnectListDelegationsResponse')
       end
@@ -2758,7 +2881,7 @@ module Calendoro
       #
       # Stores delegation credentials so members' calendars connect without each of them approving it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_save_delegation(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/delegations', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalconnectDelegationDto')
       end
@@ -2767,7 +2890,7 @@ module Calendoro
       #
       # Connects calendars for members covered by this delegation now rather than waiting.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_sync_delegation(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/delegations/{id}/sync', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -2776,7 +2899,7 @@ module Calendoro
       #
       # Returns how outside calendar changes are applied to bookings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calsync_get_settings(timeout: nil)
         @c.request(:get, '/v1/calsync/settings', path_params: {  }, query: {  }, timeout: timeout, type: 'CalsyncSettingsDto')
       end
@@ -2785,7 +2908,7 @@ module Calendoro
       #
       # Shows the state of two-way sync for each of the caller's calendars, including recent failures.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calsync_get_status(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calsync/status', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalsyncStatusResponse')
       end
@@ -2794,7 +2917,7 @@ module Calendoro
       #
       # Changes how outside calendar changes are applied to bookings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calsync_update_settings(body, timeout: nil)
         @c.request(:put, '/v1/calsync/settings', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'CalsyncSettingsDto')
       end
@@ -2844,7 +2967,7 @@ module Calendoro
       #
       # Returns GoTo's consent URL. Refused when the server has no GOTO_CLIENT_ID/SECRET.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def video_authorize_goto(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/video-connections/goto/authorize', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -2853,7 +2976,7 @@ module Calendoro
       #
       # Returns Zoom's consent URL for a person to open in a browser.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def video_authorize_zoom(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/video-connections/zoom/authorize', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -2862,7 +2985,7 @@ module Calendoro
       #
       # Exchanges GoTo's code and state for the caller's GoTo Webinar connection.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def video_complete_goto(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/video-connections/goto/complete', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'VideoWebinarConnectionDto')
       end
@@ -2871,7 +2994,7 @@ module Calendoro
       #
       # Exchanges Zoom's code and state for a connection, so Zoom bookings get meeting links. Sends integration.connected.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def video_complete_zoom_authorization(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/video-connections/zoom/complete', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'VideoConnectionDto')
       end
@@ -2880,7 +3003,7 @@ module Calendoro
       #
       # Removes a video connection; new bookings stop receiving links from it. Sends integration.disconnected.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def video_delete_connection(id, timeout: nil)
         @c.request(:delete, '/v1/video-connections/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -2889,7 +3012,7 @@ module Calendoro
       #
       # Removes the caller's GoTo Webinar connection. Registrants already added stay registered.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def video_delete_goto(timeout: nil)
         @c.request(:delete, '/v1/video-connections/goto', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -2898,7 +3021,7 @@ module Calendoro
       #
       # Removes the app and the member connections made from it. Meetings already created stay in Zoom. Needs integrations:manage.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def video_delete_zoom_org(timeout: nil)
         @c.request(:delete, '/v1/video/zoom-org', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -2907,7 +3030,7 @@ module Calendoro
       #
       # Returns the caller's GoTo Webinar connection, whether GoTo is available on this server, and whether they have a Zoom connection for Zoom webinars.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def video_get_webinar_accounts(timeout: nil)
         @c.request(:get, '/v1/video-connections/webinars', path_params: {  }, query: {  }, timeout: timeout, type: 'VideoWebinarAccountsDto')
       end
@@ -2916,7 +3039,7 @@ module Calendoro
       #
       # Returns the Zoom webinar or GoTo webinar this event type's bookings register their invitee on, if any.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def video_get_webinar_settings(id, timeout: nil)
         @c.request(:get, '/v1/event-types/{id}/webinar', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'VideoWebinarSettingsDto')
       end
@@ -2925,7 +3048,7 @@ module Calendoro
       #
       # Returns the Zoom Server-to-Server OAuth app the organization manages Zoom with, without its secret, and how many members it covers. Needs integrations:manage.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def video_get_zoom_org(timeout: nil)
         @c.request(:get, '/v1/video/zoom-org', path_params: {  }, query: {  }, timeout: timeout, type: 'VideoZoomOrgDto')
       end
@@ -2934,7 +3057,7 @@ module Calendoro
       #
       # Returns the waiting room, join-before-host, mute-on-entry and passcode settings used for this event type's Zoom meetings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def video_get_zoom_settings(id, timeout: nil)
         @c.request(:get, '/v1/event-types/{id}/zoom-settings', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'VideoZoomSettingsDto')
       end
@@ -2943,7 +3066,7 @@ module Calendoro
       #
       # Lists the caller's connected video accounts, such as Zoom.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def video_list_connections(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/video-connections', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'VideoListConnectionsResponse')
       end
@@ -2984,7 +3107,7 @@ module Calendoro
       #
       # Returns everyone who entered the booking's room, in join order, with the name and email each guest gave, when they were let in and when they left. Kept 90 days.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def video_meet_guest_log(id, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/video/meet/{id}/guests', path_params: { 'id' => id }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'VideoMeetGuestLogResponse')
       end
@@ -3025,7 +3148,7 @@ module Calendoro
       #
       # Lists guests waiting to be let into your Calendoro Meet rooms right now, longest wait first, and how long admitted guests waited over the last 24 hours. With bookings:manage_all, covers every host.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def video_meet_queue(timeout: nil)
         @c.request(:get, '/v1/video/meet/queue', path_params: {  }, query: {  }, timeout: timeout, type: 'VideoMeetQueueDto')
       end
@@ -3034,7 +3157,7 @@ module Calendoro
       #
       # Returns a short-lived URL for a Calendoro Meet recording, for someone who can see that booking's recordings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `recordings:read` scope.
       def video_meet_recording_media(id, timeout: nil)
         @c.request(:get, '/v1/video/recordings/{id}/media', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'VideoMeetRecordingMediaResponse')
       end
@@ -3070,7 +3193,7 @@ module Calendoro
       #
       # Bookings of this event type add the invitee as a registrant of the webinar, and a cancel removes them. Zoom needs the host's Zoom connection; GoTo needs the host's GoTo Webinar connection. Both null turns it off.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
       def video_put_webinar_settings(id, body, timeout: nil)
         @c.request(:put, '/v1/event-types/{id}/webinar', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'VideoWebinarSettingsDto')
       end
@@ -3079,7 +3202,7 @@ module Calendoro
       #
       # Checks and stores a Zoom Server-to-Server OAuth app (account id, client id and secret). Members without their own Zoom then get Zoom meetings created for their email on that account. Needs integrations:manage.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def video_put_zoom_org(body, timeout: nil)
         @c.request(:put, '/v1/video/zoom-org', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'VideoZoomOrgDto')
       end
@@ -3088,7 +3211,7 @@ module Calendoro
       #
       # Sets the Zoom meeting settings for this event type. They apply to Zoom meetings created or updated from now on; a passcode is only added to new meetings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
       def video_put_zoom_settings(id, body, timeout: nil)
         @c.request(:put, '/v1/event-types/{id}/zoom-settings', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'VideoZoomSettingsDto')
       end
@@ -3179,7 +3302,7 @@ module Calendoro
       #
       # Claims a number in the organization's own Twilio account and points its calls at the agent. Fails if that account doesn't own it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_add_phone_number(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/phone-numbers', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsPhoneNumberDto')
       end
@@ -3215,7 +3338,7 @@ module Calendoro
       #
       # Takes a waiting lead and tells them someone is on it. Only one rep can win a claim.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_claim_handoff(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/handoff-queue/{id}/claim', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsQueueItemDto')
       end
@@ -3242,7 +3365,7 @@ module Calendoro
       #
       # Adds a banner, offer or scripted bot shown to visitors matching its audience (page, referrer, campaign, returning). Text may use {utm_campaign}, {utm_source} and {company}.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_create_experience(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/experiences', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsExperienceDto')
       end
@@ -3251,7 +3374,7 @@ module Calendoro
       #
       # Adds a source (an FAQ or product page) or a guideline (tone, what not to say). Sources matching a visitor's question and every guideline go into the AI's context.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_create_knowledge(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/knowledge', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsKnowledgeDto')
       end
@@ -3260,7 +3383,7 @@ module Calendoro
       #
       # Removes an experience.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_delete_experience(id, timeout: nil)
         @c.request(:delete, '/v1/channels/experiences/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -3269,7 +3392,7 @@ module Calendoro
       #
       # Removes a source or guideline.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_delete_knowledge(id, timeout: nil)
         @c.request(:delete, '/v1/channels/knowledge/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -3278,7 +3401,7 @@ module Calendoro
       #
       # Removes the LINE bot and every client's LINE subscription.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_delete_line(timeout: nil)
         @c.request(:delete, '/v1/channels/line', path_params: {  }, query: {  }, timeout: timeout, type: 'ChannelsLineDto')
       end
@@ -3287,7 +3410,7 @@ module Calendoro
       #
       # Stops the agent answering a number. The number stays in the Twilio account.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_delete_phone_number(id, timeout: nil)
         @c.request(:delete, '/v1/channels/phone-numbers/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -3296,7 +3419,7 @@ module Calendoro
       #
       # Returns what enrichment found about a booking's invitee and the first-party visitor signals that came with it, for someone who can manage that booking.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def channels_get_booking_context(id, timeout: nil)
         @c.request(:get, '/v1/channels/bookings/{id}/context', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'ChannelsBookingContextDto')
       end
@@ -3323,7 +3446,7 @@ module Calendoro
       #
       # Returns the live chat and instant phone connect settings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_get_engagement(timeout: nil)
         @c.request(:get, '/v1/channels/engagement', path_params: {  }, query: {  }, timeout: timeout, type: 'ChannelsEngagementDto')
       end
@@ -3346,7 +3469,7 @@ module Calendoro
       #
       # Says whether the organization has a LINE bot, and the webhook URL to set in the LINE Developers console.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_get_line(timeout: nil)
         @c.request(:get, '/v1/channels/line', path_params: {  }, query: {  }, timeout: timeout, type: 'ChannelsLineDto')
       end
@@ -3364,7 +3487,7 @@ module Calendoro
       #
       # Returns the phone, chat, enrichment and notetaker settings. Stored secrets are never returned, only whether one is set.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_get_settings(timeout: nil)
         @c.request(:get, '/v1/channels/settings', path_params: {  }, query: {  }, timeout: timeout, type: 'ChannelsSettingsDto')
       end
@@ -3373,7 +3496,7 @@ module Calendoro
       #
       # Lists recent calls with transcripts. Hosts see their own numbers; managers see all. Only the caller's last four digits are kept.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_list_calls(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/calls', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsListCallsResponse')
       end
@@ -3387,7 +3510,7 @@ module Calendoro
       #
       # Lists recent chat widget conversations with transcripts.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_list_chat_sessions(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/chat-sessions', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsListChatSessionsResponse')
       end
@@ -3401,7 +3524,7 @@ module Calendoro
       #
       # Lists the website experiences shown by the embed.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_list_experiences(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/experiences', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsListExperiencesResponse')
       end
@@ -3415,7 +3538,7 @@ module Calendoro
       #
       # Lists leads waiting for a rep on the caller's teams, plus those the caller claimed. Oldest first.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_list_handoff_queue(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/handoff-queue', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsListHandoffQueueResponse')
       end
@@ -3429,7 +3552,7 @@ module Calendoro
       #
       # Lists the sources and guidelines the chat AI answers from.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_list_knowledge(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/knowledge', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsListKnowledgeResponse')
       end
@@ -3443,7 +3566,7 @@ module Calendoro
       #
       # Lists the caller's event types with their notetaker bot and auto-record settings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_list_notetaker_events(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/notetaker/events', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsListNotetakerEventsResponse')
       end
@@ -3457,7 +3580,7 @@ module Calendoro
       #
       # Recent instant calls to leads who left a phone number: who was rung and whether they connected. Only the lead's last four digits are shown.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_list_phone_connects(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/phone-connects', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsListPhoneConnectsResponse')
       end
@@ -3471,7 +3594,7 @@ module Calendoro
       #
       # Lists the numbers answered by the AI booking agent.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_list_phone_numbers(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/channels/phone-numbers', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ChannelsListPhoneNumbersResponse')
       end
@@ -3485,7 +3608,7 @@ module Calendoro
       #
       # Takes a chat offered to the caller. Too late (it moved to a teammate) is a conflict.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_live_accept(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/live/sessions/{id}/accept', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsLiveSessionDto')
       end
@@ -3494,7 +3617,7 @@ module Calendoro
       #
       # Ends the chat for both sides.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_live_close(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/live/sessions/{id}/close', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsLiveSessionDto')
       end
@@ -3503,7 +3626,7 @@ module Calendoro
       #
       # The caller's live chats, plus every open chat for managers. Polling it keeps the caller online for new chats.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def channels_live_inbox(timeout: nil)
         @c.request(:get, '/v1/channels/live/inbox', path_params: {  }, query: {  }, timeout: timeout, type: 'ChannelsLiveInboxDto')
       end
@@ -3512,7 +3635,7 @@ module Calendoro
       #
       # A manager takes over any open chat: the AI stops and the manager talks to the visitor.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_live_join(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/live/sessions/{id}/join', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsLiveSessionDto')
       end
@@ -3530,7 +3653,7 @@ module Calendoro
       #
       # Sends the rep's message to the visitor.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_live_send(id, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/live/sessions/{id}/messages', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsLiveSessionDto')
       end
@@ -3539,7 +3662,7 @@ module Calendoro
       #
       # Says whether the caller takes live chats while their inbox is open.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_live_set_availability(body, timeout: nil)
         @c.request(:put, '/v1/channels/live/availability', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'Ok')
       end
@@ -3548,7 +3671,7 @@ module Calendoro
       #
       # Posts the rep's instant meeting link in the chat.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_live_video(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/channels/live/sessions/{id}/video', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ChannelsLiveSessionDto')
       end
@@ -3575,7 +3698,7 @@ module Calendoro
       #
       # Turns live chat (with the team that takes chats and seconds to accept) and instant phone connect (team, number to call from, routing forms) on or off. Fields left out keep their value.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_put_engagement(body, timeout: nil)
         @c.request(:put, '/v1/channels/engagement', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ChannelsEngagementDto')
       end
@@ -3584,7 +3707,7 @@ module Calendoro
       #
       # Saves the LINE channel access token and secret after checking them with LINE. Clients can then get booking notices on LINE.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_put_line(body, timeout: nil)
         @c.request(:put, '/v1/channels/line', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ChannelsLineDto')
       end
@@ -3593,7 +3716,7 @@ module Calendoro
       #
       # Turns the bot or Zoom auto-record on for an event type. Requires recording consent to be on, or the every-participant rule for groups.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_put_notetaker_event(id, body, timeout: nil)
         @c.request(:put, '/v1/channels/notetaker/events/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'ChannelsNotetakerEventDto')
       end
@@ -3602,7 +3725,7 @@ module Calendoro
       #
       # Changes those settings. A monthly AI turn cap above the plan's maximum is saved as that maximum. Switching on phone, enrichment or the notetaker needs an admin to accept that the legal review is their organization's.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_put_settings(body, timeout: nil)
         @c.request(:put, '/v1/channels/settings', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ChannelsSettingsDto')
       end
@@ -3629,7 +3752,7 @@ module Calendoro
       #
       # "agent" answers with the AI; "forward" rings a person and texts a booking link to callers nobody answered.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_set_phone_number_mode(id, body, timeout: nil)
         @c.request(:put, '/v1/channels/phone-numbers/{id}/mode', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'Ok')
       end
@@ -3683,7 +3806,7 @@ module Calendoro
       #
       # Changes an experience. A bot's script is checked: every step it goes to must exist, and a routing form end must have each answer's field.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def channels_update_experience(id, body, timeout: nil)
         @c.request(:patch, '/v1/channels/experiences/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'ChannelsExperienceDto')
       end
@@ -3699,7 +3822,7 @@ module Calendoro
       #
       # Returns the spots people can pick in a class. Empty means pick-a-spot is off.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `services:read` scope.
       def parity_get_class_layout(id, timeout: nil)
         @c.request(:get, '/v1/parity/classes/{id}/layout', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'ParityClassLayoutDto')
       end
@@ -3708,7 +3831,7 @@ module Calendoro
       #
       # Lists who is booked on a class session, with check-in and spot, for the front desk.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `services:read` scope.
       def parity_get_roster(id, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/class-sessions/{id}/roster', path_params: { 'id' => id }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityGetRosterResponse')
       end
@@ -3740,7 +3863,7 @@ module Calendoro
       #
       # Sets the labelled spots people can pick in a class. An empty list turns pick-a-spot off.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `services:write` scope.
       def parity_put_class_layout(id, body, timeout: nil)
         @c.request(:put, '/v1/parity/classes/{id}/layout', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'ParityClassLayoutDto')
       end
@@ -3749,7 +3872,7 @@ module Calendoro
       #
       # Marks a person on a booking as arrived, or takes the mark back.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_set_check_in(id, body, timeout: nil)
         @c.request(:put, '/v1/parity/bookings/{id}/check-in', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'Ok')
       end
@@ -3765,7 +3888,7 @@ module Calendoro
       #
       # Removes a client file for good.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_delete_client_file(id, timeout: nil)
         @c.request(:delete, '/v1/parity/client-files/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -3774,7 +3897,7 @@ module Calendoro
       #
       # Returns a client file's content as base64. The read is written to the audit log. For big files use parityGetClientFileLink.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def parity_get_client_file(id, timeout: nil)
         @c.request(:get, '/v1/parity/client-files/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'ParityFileContentDto')
       end
@@ -3783,7 +3906,7 @@ module Calendoro
       #
       # Returns a link that downloads the file as an attachment for the next 5 minutes. The read is written to the audit log.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def parity_get_client_file_link(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/client-files/{id}/link', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ParityFileLinkDto')
       end
@@ -3792,7 +3915,7 @@ module Calendoro
       #
       # Lists files kept for a client. Hosts see clients they have bookings with; others need bookings:manage_all.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def parity_list_client_files(email:, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/client-files', path_params: {  }, query: { 'email' => email, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListClientFilesResponse')
       end
@@ -3806,7 +3929,7 @@ module Calendoro
       #
       # Lists a client's clinical notes, decrypted. The read is written to the audit log.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def parity_list_soap_notes(email:, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/soap-notes', path_params: {  }, query: { 'email' => email, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListSoapNotesResponse')
       end
@@ -3820,7 +3943,7 @@ module Calendoro
       #
       # Creates or changes the clinical note of a booking the caller manages. A signed note can't change.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_save_soap_note(body, timeout: nil)
         @c.request(:put, '/v1/parity/soap-notes', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ParitySoapNoteDto')
       end
@@ -3829,7 +3952,7 @@ module Calendoro
       #
       # Makes a clinical note final.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_sign_soap_note(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/soap-notes/{id}/sign', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ParitySoapNoteDto')
       end
@@ -3847,7 +3970,7 @@ module Calendoro
       #
       # Returns a URL valid for 15 minutes. PUT the file's bytes there with the given headers; the answer is the stored file. Files are encrypted at rest, up to PARITY_MAX_UPLOAD_BYTES.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_start_client_file_upload(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/client-files/uploads', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityUploadTicketDto')
       end
@@ -3856,7 +3979,7 @@ module Calendoro
       #
       # Stores a small file for a client from base64, encrypted at rest. The size limit is in PARITY_MAX_FILE_BYTES; bigger files use parityStartClientFileUpload.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_upload_client_file(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/client-files', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityClientFileDto')
       end
@@ -3890,7 +4013,7 @@ module Calendoro
       #
       # Charges an invoice to the customer's saved card. Moves real money, so API keys cannot call it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `payments:write` scope.
       def commerce_charge_invoice_card(id, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/commerce/invoices/{id}/charge-card', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CommerceInvoiceDto')
       end
@@ -3899,7 +4022,7 @@ module Calendoro
       #
       # Stores PayPal credentials and the webhook id PayPal shows.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `payments:write` scope.
       def commerce_connect_paypal(body, timeout: nil)
         @c.request(:put, '/v1/commerce/paypal', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'CommercePaypalStatusDto')
       end
@@ -4016,7 +4139,7 @@ module Calendoro
       #
       # Stops taking PayPal payments.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `payments:write` scope.
       def commerce_disconnect_paypal(timeout: nil)
         @c.request(:delete, '/v1/commerce/paypal', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -4636,7 +4759,7 @@ module Calendoro
       #
       # Removes a system and its stored credentials.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_delete_connector(kind, timeout: nil)
         @c.request(:delete, '/v1/parity/connectors/{kind}', path_params: { 'kind' => kind }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -4645,7 +4768,7 @@ module Calendoro
       #
       # Says whether USD PayPal checkouts open Venmo.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `payments:read` scope.
       def parity_get_venmo(timeout: nil)
         @c.request(:get, '/v1/parity/venmo', path_params: {  }, query: {  }, timeout: timeout, type: 'ParityVenmoDto')
       end
@@ -4654,7 +4777,7 @@ module Calendoro
       #
       # Returns the caller's Vital user id and sleep threshold, and where the organization points Vital's webhook.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def parity_get_vital(timeout: nil)
         @c.request(:get, '/v1/parity/vital', path_params: {  }, query: {  }, timeout: timeout, type: 'ParityVitalSettingsDto')
       end
@@ -4663,7 +4786,7 @@ module Calendoro
       #
       # Lists connected marketing, sales, HR and Square accounts with their last sync. Credentials are never returned.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def parity_list_connectors(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/connectors', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListConnectorsResponse')
       end
@@ -4677,7 +4800,7 @@ module Calendoro
       #
       # Stores a system's credentials encrypted.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_put_connector(body, timeout: nil)
         @c.request(:put, '/v1/parity/connectors', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ParityConnectorDto')
       end
@@ -4686,7 +4809,7 @@ module Calendoro
       #
       # Turns Venmo on or off for USD PayPal checkouts.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `payments:write` scope.
       def parity_put_venmo(body, timeout: nil)
         @c.request(:put, '/v1/parity/venmo', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ParityVenmoDto')
       end
@@ -4695,7 +4818,7 @@ module Calendoro
       #
       # Links the caller's Vital user id. A night under the threshold asks that day's invitees to pick a new time, once per day. A null id unlinks.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_put_vital(body, timeout: nil)
         @c.request(:put, '/v1/parity/vital', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ParityVitalSettingsDto')
       end
@@ -4704,7 +4827,7 @@ module Calendoro
       #
       # Reads time off and people from an HR system and returns what it found.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_sync_connector(kind, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/connectors/{kind}/sync', path_params: { 'kind' => kind }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ParityConnectorDto')
       end
@@ -4720,7 +4843,7 @@ module Calendoro
       #
       # Creates an empty named contact list.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_create_contact_list(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/contact-lists', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityContactListDto')
       end
@@ -4729,7 +4852,7 @@ module Calendoro
       #
       # Emails the caller at the chosen time to get back to someone.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_create_reminder(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/contact-reminders', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityContactReminderDto')
       end
@@ -4738,7 +4861,7 @@ module Calendoro
       #
       # Removes a contact list; the contacts themselves stay.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_delete_contact_list(id, timeout: nil)
         @c.request(:delete, '/v1/parity/contact-lists/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -4747,7 +4870,7 @@ module Calendoro
       #
       # Cancels one of the caller's contact reminders.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_delete_reminder(id, timeout: nil)
         @c.request(:delete, '/v1/parity/contact-reminders/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -4756,7 +4879,7 @@ module Calendoro
       #
       # Lists the organization's named contact lists with their addresses.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def parity_list_contact_lists(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/contact-lists', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListContactListsResponse')
       end
@@ -4770,7 +4893,7 @@ module Calendoro
       #
       # Lists the caller's reminders to get back to someone.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def parity_list_reminders(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/contact-reminders', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListRemindersResponse')
       end
@@ -4784,7 +4907,7 @@ module Calendoro
       #
       # Replaces the addresses on a contact list.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def parity_set_list_members(id, body, timeout: nil)
         @c.request(:put, '/v1/parity/contact-lists/{id}/members', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'ParityContactListDto')
       end
@@ -4832,7 +4955,7 @@ module Calendoro
       #
       # Adds a rule that runs on every new booking, or only on one event type. Needs org:manage.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def contacts_create_automation(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/contacts/automations', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ContactsAutomationDto')
       end
@@ -4859,7 +4982,7 @@ module Calendoro
       #
       # Creates a contact list whose members are the contacts matching the criteria, recomputed on every read.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def contacts_create_smart_list(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/contacts/smart-lists', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityContactListDto')
       end
@@ -4868,7 +4991,7 @@ module Calendoro
       #
       # Saves the current contact filters and sort under a name, optionally shared.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def contacts_create_view(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/contacts/views', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ContactsViewDto')
       end
@@ -4886,7 +5009,7 @@ module Calendoro
       #
       # Removes a contact automation.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def contacts_delete_automation(id, timeout: nil)
         @c.request(:delete, '/v1/contacts/automations/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -4913,7 +5036,7 @@ module Calendoro
       #
       # Removes one of the caller's saved views.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def contacts_delete_view(id, timeout: nil)
         @c.request(:delete, '/v1/contacts/views/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -4940,7 +5063,7 @@ module Calendoro
       #
       # Suggests stage updates, check-ins for idle opportunities and booking links for new leads. Nothing changes until the caller acts.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def contacts_focus(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/contacts/focus', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ContactsFocusResponse')
       end
@@ -4963,7 +5086,7 @@ module Calendoro
       #
       # Returns everything held about one contact, to answer a data access request.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def contacts_gdpr_export(id, timeout: nil)
         @c.request(:get, '/v1/contacts/{id}/gdpr-export', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'ContactsGdprExportDto')
       end
@@ -5027,7 +5150,7 @@ module Calendoro
       #
       # Lists rules that tag, list, map answers, set status or owner, or open an opportunity when a booking is made.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def contacts_list_automations(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/contacts/automations', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ContactsListAutomationsResponse')
       end
@@ -5097,7 +5220,7 @@ module Calendoro
       #
       # Lists the caller's saved contact filters and the ones shared with the organization.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
       def contacts_list_views(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/contacts/views', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ContactsListViewsResponse')
       end
@@ -5198,6 +5321,29 @@ module Calendoro
         @c.request(:post, '/v1/event-types', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'EventTypeDto')
       end
 
+      # Cancel one occurrence
+      #
+      # Cancels every live booking at that occurrence and marks it cancelled. Pass notify false to skip the invitee emails. Sends occurrence.cancelled and booking.cancelled for each booking. Cancelling twice is harmless.
+      #
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+      def crossly_cancel_occurrence(id, occurrence_id, body, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/event-types/{id}/occurrences/{occurrenceId}/cancel', path_params: { 'id' => id, 'occurrenceId' => occurrence_id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CrosslyCancelOccurrenceResponse')
+      end
+
+      # List occurrences of an event type
+      #
+      # Returns the occurrences of an event type within a window of at most 366 days: its recurrence rule (interval, until, count, byWeekday) expanded from the first occurrence, plus every start that has bookings. Each has seats left and whether the host cancelled it.
+      #
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+      def crossly_list_occurrences(id, from:, to:, cursor: nil, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/event-types/{id}/occurrences', path_params: { 'id' => id }, query: { 'from' => from, 'to' => to, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CrosslyListOccurrencesResponse')
+      end
+
+      # Enumerates every item of #crossly_list_occurrences, fetching pages as needed.
+      def crossly_list_occurrences_iter(id, from:, to:, cursor: nil, limit: nil, timeout: nil)
+        @c.paginate(:get, '/v1/event-types/{id}/occurrences', path_params: { 'id' => id }, query: { 'from' => from, 'to' => to, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CrosslyOccurrenceDto')
+      end
+
       # Delete an event type
       #
       # Removes an event type so it can no longer be booked. Its public link stops working.
@@ -5258,13 +5404,13 @@ module Calendoro
       # Lists the bookable meeting templates of the organization. Pass includeHidden=true to include unpublished ones. Start here to find the eventTypeId that slot and booking calls need.
       #
       # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
-      def list_event_types(include_hidden: nil, cursor: nil, limit: nil, timeout: nil)
-        @c.request(:get, '/v1/event-types', path_params: {  }, query: { 'includeHidden' => include_hidden, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ListEventTypesResponse')
+      def list_event_types(include_hidden: nil, external_id: nil, cursor: nil, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/event-types', path_params: {  }, query: { 'includeHidden' => include_hidden, 'externalId' => external_id, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ListEventTypesResponse')
       end
 
       # Enumerates every item of #list_event_types, fetching pages as needed.
-      def list_event_types_iter(include_hidden: nil, cursor: nil, limit: nil, timeout: nil)
-        @c.paginate(:get, '/v1/event-types', path_params: {  }, query: { 'includeHidden' => include_hidden, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'EventTypeDto')
+      def list_event_types_iter(include_hidden: nil, external_id: nil, cursor: nil, limit: nil, timeout: nil)
+        @c.paginate(:get, '/v1/event-types', path_params: {  }, query: { 'includeHidden' => include_hidden, 'externalId' => external_id, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'EventTypeDto')
       end
 
       # Apply settings to several event types
@@ -5296,6 +5442,45 @@ module Calendoro
 
     end
 
+    class ExternalEvents
+      def initialize(client)
+        @c = client
+      end
+
+      # Delete an external event
+      #
+      # Removes the event and stops it blocking time. Sends external_event.deleted.
+      #
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
+      def crossly_delete_external_event(external_id, timeout: nil)
+        @c.request(:delete, '/v1/external-events/{externalId}', path_params: { 'externalId' => external_id }, query: {  }, timeout: timeout, type: 'Ok')
+      end
+
+      # List external events
+      #
+      # Returns events pushed from other systems, optionally those overlapping a window and of one kind.
+      #
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
+      def crossly_list_external_events(from: nil, to: nil, kind: nil, cursor: nil, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/external-events', path_params: {  }, query: { 'from' => from, 'to' => to, 'kind' => kind, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CrosslyListExternalEventsResponse')
+      end
+
+      # Enumerates every item of #crossly_list_external_events, fetching pages as needed.
+      def crossly_list_external_events_iter(from: nil, to: nil, kind: nil, cursor: nil, limit: nil, timeout: nil)
+        @c.paginate(:get, '/v1/external-events', path_params: {  }, query: { 'from' => from, 'to' => to, 'kind' => kind, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CrosslyExternalEventDto')
+      end
+
+      # Create or update an external event
+      #
+      # Upserts an event by your own id. With blocksAvailability true it is busy time for every host of the organization. Sends external_event.upserted.
+      #
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
+      def crossly_put_external_event(external_id, body, timeout: nil)
+        @c.request(:put, '/v1/external-events/{externalId}', path_params: { 'externalId' => external_id }, query: {  }, timeout: timeout, body: body, type: 'CrosslyExternalEventDto')
+      end
+
+    end
+
     class FollowUps
       def initialize(client)
         @c = client
@@ -5305,7 +5490,7 @@ module Calendoro
       #
       # Returns which automatic follow-ups the organization has turned on.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def parity_get_followups(timeout: nil)
         @c.request(:get, '/v1/parity/followups', path_params: {  }, query: {  }, timeout: timeout, type: 'ParityFollowupsDto')
       end
@@ -5314,7 +5499,7 @@ module Calendoro
       #
       # Turns on emails for forms left without a booking, alerts for SLA overruns, and no-show marking from video reports.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
       def parity_put_followups(body, timeout: nil)
         @c.request(:put, '/v1/parity/followups', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ParityFollowupsDto')
       end
@@ -5330,7 +5515,7 @@ module Calendoro
       #
       # Creates a Google Task on the booking's day for a booking the caller hosts. Running it again returns the same task. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_booking_task(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/google/tasks', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalconnectGoogleTaskDto')
       end
@@ -5339,7 +5524,7 @@ module Calendoro
       #
       # Marks a task completed or open here and in Google Tasks. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_complete_task(id, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/google/tasks/{id}/complete', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalconnectGoogleTaskDto')
       end
@@ -5348,7 +5533,7 @@ module Calendoro
       #
       # Returns the latest mail between the caller's Gmail and any address of the contact: subject, a short snippet, direction and time. Only the caller's own mailbox is shown. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calconnect_contact_emails(id, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calconnect/google/contacts/{id}/emails', path_params: { 'id' => id }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalconnectContactEmailsResponse')
       end
@@ -5362,7 +5547,7 @@ module Calendoro
       #
       # Hides a recommended follow-up until a newer email with that contact arrives.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_dismiss_followup(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/google/followups/dismiss', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -5371,7 +5556,7 @@ module Calendoro
       #
       # Queues a copy of the booking's attached files and its transcript to the caller's Drive folder. Files already copied are skipped. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_drive_copy_booking(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/google/drive/bookings/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -5380,7 +5565,7 @@ module Calendoro
       #
       # Creates a Google Task to follow up with the contact, due today, and dismisses the recommendation. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_followup_task(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/google/followups/task', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalconnectGoogleTaskDto')
       end
@@ -5389,7 +5574,7 @@ module Calendoro
       #
       # Returns Google's consent URL asking for the extra scopes of the chosen features on top of calendar access. Scopes granted before are kept. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_google_authorize(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/google/authorize', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -5398,7 +5583,7 @@ module Calendoro
       #
       # Says which of Gmail, Google Tasks and Drive this server offers, which the caller's Google connection has been granted, and the caller's settings for them.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calconnect_google_status(timeout: nil)
         @c.request(:get, '/v1/calconnect/google', path_params: {  }, query: {  }, timeout: timeout, type: 'CalconnectGoogleStatusDto')
       end
@@ -5407,7 +5592,7 @@ module Calendoro
       #
       # Queues a Gmail read and a Google Tasks completion check for the caller instead of waiting for the next 15-minute run.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_google_sync_now(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calconnect/google/sync', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -5416,7 +5601,7 @@ module Calendoro
       #
       # Turns Gmail sync, tasks from bookings and Drive copies on or off. Turning one on needs its scope on the caller's Google connection (412 missing_scope otherwise). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def calconnect_google_update_settings(body, timeout: nil)
         @c.request(:patch, '/v1/calconnect/google', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'CalconnectGoogleStatusDto')
       end
@@ -5425,7 +5610,7 @@ module Calendoro
       #
       # Lists booking files and transcripts copied to the caller's Google Drive, with their links and any failure. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calconnect_list_drive_uploads(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calconnect/google/drive', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalconnectListDriveUploadsResponse')
       end
@@ -5439,7 +5624,7 @@ module Calendoro
       #
       # Contacts who wrote to the caller last, or whom the caller wrote to without a reply for the set number of days, with no upcoming booking. Built on synced Gmail activity. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calconnect_list_followups(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calconnect/google/followups', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalconnectListFollowupsResponse')
       end
@@ -5453,7 +5638,7 @@ module Calendoro
       #
       # Lists the tasks Calendoro created for the caller's bookings and follow-ups, with their status. Completing one in Google marks it completed here within 15 minutes. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def calconnect_list_tasks(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calconnect/google/tasks', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalconnectListTasksResponse')
       end
@@ -5474,7 +5659,7 @@ module Calendoro
       #
       # Puts a placeholder event on the caller's calendar for each offered time. Booking any of them releases the whole group; unbooked holds go when they expire.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def calsync_create_holds(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calendar-ai/holds', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalsyncHoldsResponse')
       end
@@ -5483,7 +5668,7 @@ module Calendoro
       #
       # Lists placeholder events Calendoro put on the caller's calendar for offered times.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def calsync_list_holds(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calendar-ai/holds', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalsyncListHoldsResponse')
       end
@@ -5497,7 +5682,7 @@ module Calendoro
       #
       # Removes every hold in a group from the caller's calendar.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def calsync_release_holds(id, timeout: nil)
         @c.request(:delete, '/v1/calendar-ai/holds/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -5513,7 +5698,7 @@ module Calendoro
       #
       # Creates a poll from a Doodle export saved as CSV, with the people and answers in it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `polls:write` scope.
       def parity_import_doodle(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/doodle-import', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityImportDoodleDto')
       end
@@ -5723,7 +5908,7 @@ module Calendoro
       #
       # Removes the organization's LinkedIn grant. Contacts already imported stay.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def crm_delete_linkedin(timeout: nil)
         @c.request(:delete, '/v1/crm/linkedin', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -5732,7 +5917,7 @@ module Calendoro
       #
       # Whether this server offers LinkedIn Lead Gen Forms, whether the organization is connected, the ad account and routing form used, and the last sync.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def crm_get_linkedin(timeout: nil)
         @c.request(:get, '/v1/crm/linkedin', path_params: {  }, query: {  }, timeout: timeout, type: 'CrmLinkedinStatusDto')
       end
@@ -5741,7 +5926,7 @@ module Calendoro
       #
       # Returns LinkedIn's consent URL (scopes r_marketing_leadgen_automation and r_ads). The member must have a role on the ad account and its company page. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def crm_linkedin_authorize(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/crm/linkedin/authorize', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -5750,7 +5935,7 @@ module Calendoro
       #
       # Exchanges the code LinkedIn sent back. Only the admin who started can finish, within 10 minutes. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def crm_linkedin_complete(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/crm/linkedin/complete', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CrmLinkedinStatusDto')
       end
@@ -5759,7 +5944,7 @@ module Calendoro
       #
       # Sets the Campaign Manager ad account whose lead forms are read, and optionally a routing form each lead is submitted to (fields matched by type and question name). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def crm_put_linkedin(body, timeout: nil)
         @c.request(:put, '/v1/crm/linkedin', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'CrmLinkedinStatusDto')
       end
@@ -5768,7 +5953,7 @@ module Calendoro
       #
       # Reads new lead form responses instead of waiting for the next 15-minute run. Each lead with an email becomes a contact, and a routing submission when a form is chosen; a lead is never imported twice. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def crm_sync_linkedin(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/crm/linkedin/sync', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'CrmLinkedinStatusDto')
       end
@@ -6003,7 +6188,7 @@ module Calendoro
       #
       # Shares this business's totals with the business that made the code.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def parity_accept_business_link(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/business-links/accept', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityBusinessLinkDto')
       end
@@ -6012,7 +6197,7 @@ module Calendoro
       #
       # Returns totals for this business and each linked one: counts and sums only.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def parity_business_rollup(from:, to:, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/business-rollup', path_params: {  }, query: { 'from' => from, 'to' => to, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityBusinessRollupResponse')
       end
@@ -6026,7 +6211,7 @@ module Calendoro
       #
       # Returns a one-time code for the other business's owner to accept.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def parity_create_business_link(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/business-links', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ParityBusinessLinkCodeDto')
       end
@@ -6035,7 +6220,7 @@ module Calendoro
       #
       # Either owner can end a link at any time.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def parity_delete_business_link(id, timeout: nil)
         @c.request(:delete, '/v1/parity/business-links/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -6044,7 +6229,7 @@ module Calendoro
       #
       # Lists the links this organization's owner made or accepted.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def parity_list_business_links(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/business-links', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListBusinessLinksResponse')
       end
@@ -6058,7 +6243,7 @@ module Calendoro
       #
       # Returns the templates offered over a link, with each one's copy in the linked business and the fields it keeps as its own.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def parity_list_template_copies(id, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/business-links/{id}/templates', path_params: { 'id' => id }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListTemplateCopiesResponse')
       end
@@ -6072,7 +6257,7 @@ module Calendoro
       #
       # Returns this business's event types, services and intake forms, marking the ones it offers to linked businesses.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def parity_list_templates(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/business-templates', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListTemplatesResponse')
       end
@@ -6086,7 +6271,7 @@ module Calendoro
       #
       # Copies or updates the offered templates in a linked business that allowed it, skipping locked fields. Bookings and customers are never touched.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def parity_push_templates(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/business-links/{id}/push', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ParityTemplatePushDto')
       end
@@ -6095,7 +6280,7 @@ module Calendoro
       #
       # The linked business's owner locks fields of one copied template, so later pushes leave them alone.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def parity_put_template_locks(id, body, timeout: nil)
         @c.request(:put, '/v1/parity/business-links/{id}/templates/locks', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'ParityTemplateCopyDto')
       end
@@ -6104,7 +6289,7 @@ module Calendoro
       #
       # The linked business's owner allows or stops pushes of the other business's templates into theirs. Copies already made stay.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def parity_put_template_sync(id, body, timeout: nil)
         @c.request(:put, '/v1/parity/business-links/{id}/template-sync', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'ParityBusinessLinkDto')
       end
@@ -6113,7 +6298,7 @@ module Calendoro
       #
       # Sets which event types, services and intake forms this business offers to the businesses linked to it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def parity_put_templates(body, timeout: nil)
         @c.request(:put, '/v1/parity/business-templates', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ParityListTemplatesResponse')
       end
@@ -6129,7 +6314,7 @@ module Calendoro
       #
       # Returns which channels each kind of notification uses, and whether push (`pushAvailable`) and app push (`nativePushAvailable`, APNs or FCM keys set) can be turned on.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def get_notify_preferences(timeout: nil)
         @c.request(:get, '/v1/notify/preferences', path_params: {  }, query: {  }, timeout: timeout, type: 'NotifyPreferencesDto')
       end
@@ -6138,7 +6323,7 @@ module Calendoro
       #
       # Returns the public key a browser needs to subscribe to push notifications.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def get_notify_push_config(timeout: nil)
         @c.request(:get, '/v1/notify/push', path_params: {  }, query: {  }, timeout: timeout, type: 'NotifyPushConfigDto')
       end
@@ -6147,7 +6332,7 @@ module Calendoro
       #
       # Returns how many of the signed-in user's notifications are unread.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def get_notify_unread_count(timeout: nil)
         @c.request(:get, '/v1/notify/notifications/unread-count', path_params: {  }, query: {  }, timeout: timeout, type: 'NotifyUnreadCountDto')
       end
@@ -6156,7 +6341,7 @@ module Calendoro
       #
       # Lists the signed-in user's in-app notifications, newest first. Cursor paginated.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:read` scope.
       def list_notify_notifications(unread: nil, before: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/notify/notifications', path_params: {  }, query: { 'unread' => unread, 'before' => before, 'limit' => limit }, timeout: timeout, type: 'NotifyListResponse')
       end
@@ -6165,7 +6350,7 @@ module Calendoro
       #
       # Marks all of the signed-in user's notifications read.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def mark_notify_all_read(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/notify/notifications/read-all', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'NotifyMarkAllReadResponse')
       end
@@ -6174,7 +6359,7 @@ module Calendoro
       #
       # Marks one notification read.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def mark_notify_read(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/notify/notifications/{id}/read', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -6183,7 +6368,7 @@ module Calendoro
       #
       # Sets which channels each kind of notification uses.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def put_notify_preferences(body, timeout: nil)
         @c.request(:put, '/v1/notify/preferences', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'NotifyPreferencesDto')
       end
@@ -6192,7 +6377,7 @@ module Calendoro
       #
       # Registers an iOS or Android app device token for the signed-in user. Remove it with the unsubscribe route, using `apns:<token>` or `fcm:<token>` as the endpoint.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def subscribe_notify_native_push(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/notify/push/native', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'NotifyPushSubscriptionDto')
       end
@@ -6201,7 +6386,7 @@ module Calendoro
       #
       # Registers a browser's push subscription for the signed-in user.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def subscribe_notify_push(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/notify/push/subscriptions', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'NotifyPushSubscriptionDto')
       end
@@ -6210,7 +6395,7 @@ module Calendoro
       #
       # Sends a test notification to the signed-in user's browsers.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def test_notify_push(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/notify/push/test', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'NotifyPushTestResponse')
       end
@@ -6219,7 +6404,7 @@ module Calendoro
       #
       # Removes a browser's push subscription.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `users:write` scope.
       def unsubscribe_notify_push(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/notify/push/unsubscribe', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -6410,7 +6595,7 @@ module Calendoro
       #
       # Sets organization-wide security requirements, such as requiring two-factor authentication for all members.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def accounts_set_organization_security(body, timeout: nil)
         @c.request(:put, '/v1/organization/security', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'AccountsOrgSecurity')
       end
@@ -6478,11 +6663,29 @@ module Calendoro
         @c.request(:get, '/v1/branding/site/instagram', path_params: {  }, query: {  }, timeout: timeout, type: 'DomainsInstagramDto')
       end
 
+      # Commit a dry run
+      #
+      # Runs a finished dry run again as a real import, with the credentials it was given (kept 24 hours).
+      #
+      # Needs a session, or an API key or OAuth token with the `imports:write` scope.
+      def imports_commit(id, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/imports/{id}/commit', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ImportsV2StartDto')
+      end
+
+      # Start an import
+      #
+      # Queues an import from Calendly, Cal.com, SavvyCal or Acuity with the other tool's API key. Dry run by default: nothing is written and nobody is notified. Imported meetings never email, text or fire webhooks.
+      #
+      # Needs a session, or an API key or OAuth token with the `imports:write` scope.
+      def imports_create(body, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/imports', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ImportsV2StartDto')
+      end
+
       # Get an import
       #
-      # Returns one import's progress and any rows it could not bring across.
+      # Returns one import's progress, what it created or would create (mapping) and any rows it could not bring across.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `imports:write` scope.
       def imports_get(id, timeout: nil)
         @c.request(:get, '/v1/imports/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'ImportsRunDto')
       end
@@ -6491,7 +6694,7 @@ module Calendoro
       #
       # Lists data imports from other scheduling tools and their progress.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `imports:write` scope.
       def imports_list(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/imports', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ImportsListResponse')
       end
@@ -6501,11 +6704,20 @@ module Calendoro
         @c.paginate(:get, '/v1/imports', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ImportsRunDto')
       end
 
+      # Roll back an import
+      #
+      # Deletes everything the import created. Refused 30 days after the import finished.
+      #
+      # Needs a session, or an API key or OAuth token with the `imports:write` scope.
+      def imports_rollback(id, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/imports/{id}/rollback', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ImportsRunDto')
+      end
+
       # Import from another tool's API
       #
       # Starts a background import using the other tool's API credentials.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `imports:write` scope.
       def imports_start_api(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/imports/api', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ImportsRunDto')
       end
@@ -6514,9 +6726,59 @@ module Calendoro
       #
       # Starts a background import from an uploaded CSV file.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `imports:write` scope.
       def imports_upload_csv(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/imports/csv', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ImportsRunDto')
+      end
+
+      # Create link aliases in bulk
+      #
+      # Creates up to 500 link aliases at once; all or none.
+      #
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+      def link_aliases_bulk(body, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/link-aliases/bulk', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'LinkAliasesBulkResponse')
+      end
+
+      # Create a link alias
+      #
+      # Makes an old link path such as /ada/30min open one of your event types.
+      #
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+      def link_aliases_create(body, idempotency_key: nil, timeout: nil)
+        @c.request(:post, '/v1/link-aliases', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'LinkAliasDto')
+      end
+
+      # Delete a link alias
+      #
+      # The old path stops opening the event type.
+      #
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+      def link_aliases_delete(id, timeout: nil)
+        @c.request(:delete, '/v1/link-aliases/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
+      end
+
+      # List link aliases
+      #
+      # Lists your link aliases, optionally of one source.
+      #
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+      def link_aliases_list(source: nil, cursor: nil, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/link-aliases', path_params: {  }, query: { 'source' => source, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'LinkAliasesBulkResponse')
+      end
+
+      # Enumerates every item of #link_aliases_list, fetching pages as needed.
+      def link_aliases_list_iter(source: nil, cursor: nil, limit: nil, timeout: nil)
+        @c.paginate(:get, '/v1/link-aliases', path_params: {  }, query: { 'source' => source, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'LinkAliasDto')
+      end
+
+      # Resolve a link alias
+      #
+      # Public. Turns an alias path into the booking page it opens, with the source tool's query parameters translated to booker prefill parameters.
+      #
+      # No authentication.
+      def link_aliases_resolve(path:, host: nil, query: nil, timeout: nil)
+        @c.request(:get, '/v1/public/link-aliases/resolve', path_params: {  }, query: { 'path' => path, 'host' => host, 'query' => query }, timeout: timeout, type: 'LinkAliasResolveDto')
       end
 
       # List custom domains
@@ -6787,7 +7049,7 @@ module Calendoro
       #
       # Starts building an export of the organization's data in the background.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `exports:read` scope.
       def orgs_create_data_export(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/data-exports', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'OrgsDataExportDto')
       end
@@ -6796,7 +7058,7 @@ module Calendoro
       #
       # Creates a short-lived link to a finished data export.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `exports:read` scope.
       def orgs_create_data_export_link(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/data-exports/{id}/link', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'OrgsDataExportLinkDto')
       end
@@ -6959,7 +7221,7 @@ module Calendoro
       #
       # Lists requested exports of the organization's data and their progress.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `exports:read` scope.
       def orgs_list_data_exports(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/data-exports', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'OrgsListDataExportsResponse')
       end
@@ -7144,7 +7406,7 @@ module Calendoro
       #
       # Goes back to the deployment's shared SMS sender.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_delete_sms_sender(timeout: nil)
         @c.request(:delete, '/v1/parity/sms-sender', path_params: {  }, query: {  }, timeout: timeout, type: 'ParitySmsSenderDto')
       end
@@ -7153,7 +7415,7 @@ module Calendoro
       #
       # Says whether the organization sends texts from its own Twilio number. Never returns the token.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def parity_get_sms_sender(timeout: nil)
         @c.request(:get, '/v1/parity/sms-sender', path_params: {  }, query: {  }, timeout: timeout, type: 'ParitySmsSenderDto')
       end
@@ -7162,7 +7424,7 @@ module Calendoro
       #
       # Makes the organization's texts go out from its own Twilio account and number.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_put_sms_sender(body, timeout: nil)
         @c.request(:put, '/v1/parity/sms-sender', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ParitySmsSenderDto')
       end
@@ -7178,7 +7440,7 @@ module Calendoro
       #
       # Says whether an event type's booking page is open, password protected or for organization members only.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def parity_get_page_access(id, timeout: nil)
         @c.request(:get, '/v1/parity/event-types/{id}/access', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'ParityPageAccessDto')
       end
@@ -7196,7 +7458,7 @@ module Calendoro
       #
       # Locks or opens an event type's booking page. A locked page also leaves the site listing and search results.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
       def parity_put_page_access(id, body, timeout: nil)
         @c.request(:put, '/v1/parity/event-types/{id}/access', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'ParityPageAccessDto')
       end
@@ -7221,7 +7483,7 @@ module Calendoro
       #
       # Returns the address /alice+bob where the chosen people all attend, at times they are all free. Each person must be in the caller's organization and allow group links. Nothing is created; the address works when typed by hand too.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
       def parity_create_group_link(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/group-links', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityGroupLinkDto')
       end
@@ -7230,7 +7492,7 @@ module Calendoro
       #
       # Deletes the stored token. Tasks already imported stay in the planner.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_delete_task_source(id, timeout: nil)
         @c.request(:delete, '/v1/parity/task-sources/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -7239,7 +7501,7 @@ module Calendoro
       #
       # Reads the caller's open tasks from Todoist, Asana, Linear, ClickUp or Jira and puts them in the planner. Without keepSyncing the token is used once and not stored; with it the token is stored sealed, the import repeats every 30 minutes, and each task is marked done in the provider once its planned block has run.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `imports:write` scope.
       def parity_import_tasks(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/task-imports', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityImportTasksDto')
       end
@@ -7248,7 +7510,7 @@ module Calendoro
       #
       # Returns the task providers the caller keeps in sync, with when each last synced and its last error.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def parity_list_task_sources(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/task-sources', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListTaskSourcesResponse')
       end
@@ -7262,7 +7524,7 @@ module Calendoro
       #
       # Counts bookings, cancellations and customers per location over a period.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `analytics:read` scope.
       def parity_location_rollup(from:, to:, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/location-rollup', path_params: {  }, query: { 'from' => from, 'to' => to, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityLocationRollupResponse')
       end
@@ -7531,7 +7793,7 @@ module Calendoro
       #
       # Starts a time entry for the signed-in person. Fails if one is already open.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `services:write` scope.
       def retail_clock_in(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/retail/clock/in', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'RetailTimeEntryDto')
       end
@@ -7540,7 +7802,7 @@ module Calendoro
       #
       # Ends the signed-in person's open time entry.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `services:write` scope.
       def retail_clock_out(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/retail/clock/out', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'RetailTimeEntryDto')
       end
@@ -7604,7 +7866,7 @@ module Calendoro
       #
       # Returns the signed-in person's open time entry, if they are clocked in.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `services:read` scope.
       def retail_my_clock(timeout: nil)
         @c.request(:get, '/v1/retail/clock', path_params: {  }, query: {  }, timeout: timeout, type: 'RetailClockDto')
       end
@@ -7665,7 +7927,7 @@ module Calendoro
       #
       # Stops a relay that is still going.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def ideas2_cancel_relay(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/ideas2/relays/{id}/cancel', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'Ideas2RelayDto')
       end
@@ -7674,7 +7936,7 @@ module Calendoro
       #
       # Asks each person in turn to narrow the times, then books what remains.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def ideas2_create_relay(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/ideas2/relays', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'Ideas2RelayDto')
       end
@@ -7683,7 +7945,7 @@ module Calendoro
       #
       # Removes the caller's weekly limit.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def ideas2_delete_budget(timeout: nil)
         @c.request(:delete, '/v1/ideas2/budget', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -7692,7 +7954,7 @@ module Calendoro
       #
       # Shows how evenly a team event's meetings went to its hosts, compared with an even share.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def ideas2_get_fairness(id, days: nil, timeout: nil)
         @c.request(:get, '/v1/ideas2/fairness/{id}', path_params: { 'id' => id }, query: { 'days' => days }, timeout: timeout, type: 'Ideas2FairnessDto')
       end
@@ -7728,7 +7990,7 @@ module Calendoro
       #
       # Returns slot swap, budget, context pack and related settings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def ideas2_get_settings(timeout: nil)
         @c.request(:get, '/v1/ideas2/settings', path_params: {  }, query: {  }, timeout: timeout, type: 'Ideas2SettingsDto')
       end
@@ -7737,7 +7999,7 @@ module Calendoro
       #
       # Shows who carries out-of-hours meetings in a series and suggests a time or rotation that shares it better.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def ideas2_get_timezone_fairness(id, work_start: nil, work_end: nil, timeout: nil)
         @c.request(:get, '/v1/ideas2/series/{id}/timezone-fairness', path_params: { 'id' => id }, query: { 'workStart' => work_start, 'workEnd' => work_end }, timeout: timeout, type: 'Ideas2TimezoneDto')
       end
@@ -7746,7 +8008,7 @@ module Calendoro
       #
       # Lists calendar sync problems that may have affected availability.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def ideas2_list_incidents(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/ideas2/calendar-incidents', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'Ideas2ListIncidentsResponse')
       end
@@ -7760,7 +8022,7 @@ module Calendoro
       #
       # Lists bookings that pass from person to person until a time suits everyone.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def ideas2_list_relays(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/ideas2/relays', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'Ideas2ListRelaysResponse')
       end
@@ -7774,7 +8036,7 @@ module Calendoro
       #
       # Lists recurring meeting series that can be checked for time zone fairness.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def ideas2_list_series(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/ideas2/series', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'Ideas2ListSeriesResponse')
       end
@@ -7788,7 +8050,7 @@ module Calendoro
       #
       # Sets how much meeting time the caller wants each week.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def ideas2_put_budget(body, timeout: nil)
         @c.request(:put, '/v1/ideas2/budget', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'Ideas2BudgetDto')
       end
@@ -7797,7 +8059,7 @@ module Calendoro
       #
       # Sets what context is prepared for the caller before meetings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def ideas2_put_context_pack(body, timeout: nil)
         @c.request(:put, '/v1/ideas2/context-pack', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'Ideas2ContextPackDto')
       end
@@ -7806,7 +8068,7 @@ module Calendoro
       #
       # Sets the organization's defaults for these features.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def ideas2_put_org_settings(body, timeout: nil)
         @c.request(:put, '/v1/ideas2/settings/organization', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'Ideas2SettingsDto')
       end
@@ -8836,7 +9098,7 @@ module Calendoro
       #
       # Takes a waiting invitee's request and returns the meeting link.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_accept_instant(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings-instant/requests/{id}/accept', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'RecordingsInstantRequestDto2')
       end
@@ -8845,7 +9107,7 @@ module Calendoro
       #
       # Returns a consent URL for the extra calendar permission recordings need.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_authorize_calendar_scopes(provider, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings-settings/calendar-scopes/{provider}/authorize', path_params: { 'provider' => provider }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -8854,7 +9116,7 @@ module Calendoro
       #
       # Returns RingCentral's consent URL. Refused when the server has no RINGCENTRAL_CLIENT_ID/SECRET.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_authorize_ringcentral(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings-settings/connections/ringcentral/authorize', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -8863,7 +9125,7 @@ module Calendoro
       #
       # Returns Tandem's, Jelly's or Lyra's consent URL. Refused when the server has no OAuth app registered with that provider.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_authorize_room(provider, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings-settings/rooms/{provider}/authorize', path_params: { 'provider' => provider }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -8872,7 +9134,7 @@ module Calendoro
       #
       # Returns Webex's consent URL.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_authorize_webex(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings-settings/connections/webex/authorize', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -8881,7 +9143,7 @@ module Calendoro
       #
       # Exchanges RingCentral's code and state for a connection, so event types can give each booking a RingCentral Video bridge.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_complete_ringcentral(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings-settings/connections/ringcentral/complete', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'RecordingsConnectionDto')
       end
@@ -8890,7 +9152,7 @@ module Calendoro
       #
       # Exchanges the provider's code and state for the caller's token, which is refreshed before it expires.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_complete_room(provider, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings-settings/rooms/{provider}/complete', path_params: { 'provider' => provider }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'RecordingsRoomCredentialDto')
       end
@@ -8899,7 +9161,7 @@ module Calendoro
       #
       # Exchanges Webex's code and state for a connection and registers for its recordings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_complete_webex(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings-settings/connections/webex/complete', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'RecordingsConnectionDto')
       end
@@ -8908,7 +9170,7 @@ module Calendoro
       #
       # Tells a waiting invitee the host cannot meet.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_decline_instant(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings-instant/requests/{id}/decline', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'RecordingsInstantRequestDto2')
       end
@@ -8926,7 +9188,7 @@ module Calendoro
       #
       # Stops bringing in recordings from that account.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_delete_connection(id, timeout: nil)
         @c.request(:delete, '/v1/recordings-settings/connections/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -8935,7 +9197,7 @@ module Calendoro
       #
       # Removes the caller's token for a room provider. New bookings no longer get a room there.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_delete_room_credential(provider, timeout: nil)
         @c.request(:delete, '/v1/recordings-settings/rooms/{provider}', path_params: { 'provider' => provider }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -8962,7 +9224,7 @@ module Calendoro
       #
       # Returns whether invitees can request an instant meeting.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def recordings_get_instant_settings(timeout: nil)
         @c.request(:get, '/v1/recordings-settings/instant', path_params: {  }, query: {  }, timeout: timeout, type: 'RecordingsInstantSettingsDto')
       end
@@ -8989,7 +9251,7 @@ module Calendoro
       #
       # Returns how long recordings are kept.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def recordings_get_retention(timeout: nil)
         @c.request(:get, '/v1/recordings-settings/retention', path_params: {  }, query: {  }, timeout: timeout, type: 'RecordingsRetentionDto')
       end
@@ -9012,7 +9274,7 @@ module Calendoro
       #
       # Lists accounts connected for recordings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def recordings_list_connections(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/recordings-settings/connections', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'RecordingsListConnectionsResponse')
       end
@@ -9026,7 +9288,7 @@ module Calendoro
       #
       # Returns whether each event type records and asks consent.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def recordings_list_event_settings(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/recordings-settings/event-types', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'RecordingsListEventSettingsResponse')
       end
@@ -9040,7 +9302,7 @@ module Calendoro
       #
       # Lists invitees waiting to meet right now.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def recordings_list_instant_requests(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/recordings-instant/requests', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'RecordingsListInstantRequestsResponse')
       end
@@ -9054,7 +9316,7 @@ module Calendoro
       #
       # Lists who a recording's recap was shared with.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `recordings:read` scope.
       def recordings_list_recap_shares(id, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/recordings/{id}/shares', path_params: { 'id' => id }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'RecordingsListRecapSharesResponse')
       end
@@ -9068,7 +9330,7 @@ module Calendoro
       #
       # Lists the room providers (Huddle01, Nextcloud Talk and others) the caller has connected, without their secrets.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def recordings_list_room_credentials(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/recordings-settings/rooms', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'RecordingsListRoomCredentialsResponse')
       end
@@ -9082,7 +9344,7 @@ module Calendoro
       #
       # Lists recaps teammates shared with the caller or with the whole workspace.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `recordings:read` scope.
       def recordings_list_shared_recaps(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/recaps/shared', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'RecordingsListSharedRecapsResponse')
       end
@@ -9105,7 +9367,7 @@ module Calendoro
       #
       # Shows which recording providers are available and ready.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def recordings_provider_status(timeout: nil)
         @c.request(:get, '/v1/recordings-settings/providers', path_params: {  }, query: {  }, timeout: timeout, type: 'RecordingsProviderStatusDto')
       end
@@ -9123,7 +9385,7 @@ module Calendoro
       #
       # Adds the recap and action items as a task on the invitee's record in a connected CRM.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_push_recap_to_crm(id, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings/{id}/crm', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'RecordingsPushRecapResponse')
       end
@@ -9132,7 +9394,7 @@ module Calendoro
       #
       # Sets whether an event type records and asks consent.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_put_event_settings(id, body, timeout: nil)
         @c.request(:put, '/v1/recordings-settings/event-types/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'RecordingsEventSettingsDto')
       end
@@ -9141,7 +9403,7 @@ module Calendoro
       #
       # Turns instant meeting requests on or off.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_put_instant_settings(body, timeout: nil)
         @c.request(:put, '/v1/recordings-settings/instant', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'RecordingsInstantSettingsDto')
       end
@@ -9150,7 +9412,7 @@ module Calendoro
       #
       # Sets how long recordings are kept before deletion.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_put_retention(body, timeout: nil)
         @c.request(:put, '/v1/recordings-settings/retention', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'RecordingsRetentionDto')
       end
@@ -9159,7 +9421,7 @@ module Calendoro
       #
       # Stores the caller's token for a room provider so their bookings get a room there. Replaces an earlier token for the same provider.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def recordings_put_room_credential(body, timeout: nil)
         @c.request(:put, '/v1/recordings-settings/rooms', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'RecordingsRoomCredentialDto')
       end
@@ -9168,7 +9430,7 @@ module Calendoro
       #
       # Revokes one share. An email already sent cannot be recalled.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def recordings_revoke_recap_share(id, share_id, timeout: nil)
         @c.request(:delete, '/v1/recordings/{id}/shares/{shareId}', path_params: { 'id' => id, 'shareId' => share_id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -9186,7 +9448,7 @@ module Calendoro
       #
       # Shares a finished recap with a teammate, the whole workspace, a public link (returned once) or by email. Only the recap and action items are shared, never the transcript or recording.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `bookings:write` scope.
       def recordings_share_recap(id, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/recordings/{id}/shares', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'RecordingsShareRecapResponse')
       end
@@ -9229,7 +9491,7 @@ module Calendoro
       #
       # Makes a booking link for one candidate's application and one interview of the job's plan. Booking through it records the interview on the application in Greenhouse (Harvest API v3), moves it on reschedule and deletes it on cancel. Needs Greenhouse connected under Tools > Connections (412 not_connected otherwise).
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def crm_create_greenhouse_link(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/crm/greenhouse/links', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CrmGreenhouseLinkDto')
       end
@@ -9238,7 +9500,7 @@ module Calendoro
       #
       # Removes a candidate link. An interview already recorded in Greenhouse stays there.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def crm_delete_greenhouse_link(id, timeout: nil)
         @c.request(:delete, '/v1/crm/greenhouse/links/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -9247,7 +9509,7 @@ module Calendoro
       #
       # For a booking made through a candidate link, the candidate's name, the application and the scorecard link interviewers use. Only the booking's hosts and bookings:manage_all see it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def crm_get_greenhouse_booking(id, timeout: nil)
         @c.request(:get, '/v1/crm/greenhouse/bookings/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'CrmGreenhouseBookingDto')
       end
@@ -9256,7 +9518,7 @@ module Calendoro
       #
       # Lists the candidate scheduling links the caller made (all of the organization's for integration admins), with each link's booking page URL, whether it was booked and whether the interview reached Greenhouse.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def crm_list_greenhouse_links(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/crm/greenhouse/links', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CrmListGreenhouseLinksResponse')
       end
@@ -9354,7 +9616,7 @@ module Calendoro
       #
       # Returns a secret link a CRM flow can call when a record appears, so routing doesn't wait for the poll.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `routing:read` scope.
       def parity_get_router_trigger(id, timeout: nil)
         @c.request(:get, '/v1/parity/record-routers/{id}/trigger', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'AccountsSocialUrlDto')
       end
@@ -9372,7 +9634,7 @@ module Calendoro
       #
       # The assignee takes a routed CRM record, which stops its SLA timer.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `routing:write` scope.
       def routing_accept_record_assignment(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/routing/record-assignments/{id}/accept', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'RoutingRecordAssignmentDto')
       end
@@ -9588,7 +9850,7 @@ module Calendoro
       #
       # Returns the messages with one phone number and marks them read.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def sms_get_inbox_thread(phone, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/sms/inbox/{phone}', path_params: { 'phone' => phone }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'SmsGetInboxThreadResponse')
       end
@@ -9597,7 +9859,7 @@ module Calendoro
       #
       # Returns the line appended to booking texts, for example how to opt out.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def sms_get_legal_disclaimer(timeout: nil)
         @c.request(:get, '/v1/sms/legal-disclaimer', path_params: {  }, query: {  }, timeout: timeout, type: 'SmsLegalDisclaimerDto')
       end
@@ -9606,7 +9868,7 @@ module Calendoro
       #
       # Texts a reply to a number that wrote in. Opted-out numbers are refused.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def sms_inbox_reply(phone, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/sms/inbox/{phone}', path_params: { 'phone' => phone }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'SmsInboxMessageDto')
       end
@@ -9615,7 +9877,7 @@ module Calendoro
       #
       # Returns the latest message of each phone number that texted the organization, with unread counts.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def sms_list_inbox_threads(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/sms/inbox', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'SmsListInboxThreadsResponse')
       end
@@ -9624,9 +9886,43 @@ module Calendoro
       #
       # Sets the line appended to booking texts. At most 160 characters; empty removes it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def sms_put_legal_disclaimer(body, timeout: nil)
         @c.request(:put, '/v1/sms/legal-disclaimer', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'SmsLegalDisclaimerDto')
+      end
+
+    end
+
+    class Search
+      def initialize(client)
+        @c = client
+      end
+
+      # Search bookings
+      #
+      # Finds bookings by invitee email, your externalId or status. Returns an empty list when nothing matches, never 404, so automation tools can branch on it.
+      #
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
+      def apps_search_bookings(invitee_email: nil, external_id: nil, status: nil, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/search/bookings', path_params: {  }, query: { 'inviteeEmail' => invitee_email, 'externalId' => external_id, 'status' => status, 'limit' => limit }, timeout: timeout, type: 'OrgsGroupMeetingsResponse')
+      end
+
+      # Search contacts
+      #
+      # Finds contacts by email. Returns an empty list when nothing matches, never 404.
+      #
+      # Needs a session, or an API key or OAuth token with the `bookings:read` scope.
+      def apps_search_contacts(email:, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/search/contacts', path_params: {  }, query: { 'email' => email, 'limit' => limit }, timeout: timeout, type: 'AppsSearchContactsResponse')
+      end
+
+      # Search event types
+      #
+      # Finds event types by slug or by part of the title. Returns an empty list when nothing matches, never 404.
+      #
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+      def apps_search_event_types(slug: nil, title: nil, limit: nil, timeout: nil)
+        @c.request(:get, '/v1/search/event-types', path_params: {  }, query: { 'slug' => slug, 'title' => title, 'limit' => limit }, timeout: timeout, type: 'ListEventTypesResponse')
       end
 
     end
@@ -9640,7 +9936,7 @@ module Calendoro
       #
       # Returns the organization's sign-in and password rules: idle timeout, emailed sign-in codes, social sign-in, password length and character rules, and how long old bookings are kept.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def accounts_get_organization_policy(timeout: nil)
         @c.request(:get, '/v1/organization/policy', path_params: {  }, query: {  }, timeout: timeout, type: 'AccountsOrgPolicy')
       end
@@ -9649,7 +9945,7 @@ module Calendoro
       #
       # Changes the organization's sign-in and password rules. Owners only. New password rules apply the next time a password is set.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def accounts_put_organization_policy(body, timeout: nil)
         @c.request(:put, '/v1/organization/policy', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'AccountsOrgPolicy')
       end
@@ -9685,7 +9981,7 @@ module Calendoro
       #
       # Adds a SAML or OIDC identity provider.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def create_sso_connection(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/sso/connections', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: nil)
       end
@@ -9694,7 +9990,7 @@ module Calendoro
       #
       # Registers an email domain and returns the DNS record that proves ownership.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def create_sso_domain(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/sso/domains', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'SsoDomainDto')
       end
@@ -9703,7 +9999,7 @@ module Calendoro
       #
       # Removes an identity provider. Users relying on it can no longer sign in through it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def delete_sso_connection(id, timeout: nil)
         @c.request(:delete, '/v1/sso/connections/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -9712,7 +10008,7 @@ module Calendoro
       #
       # Stops routing that domain's users to single sign-on.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def delete_sso_domain(id, timeout: nil)
         @c.request(:delete, '/v1/sso/domains/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -9721,7 +10017,7 @@ module Calendoro
       #
       # Returns whether single sign-on is on and enforced for the organization.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def get_sso_settings(timeout: nil)
         @c.request(:get, '/v1/sso/settings', path_params: {  }, query: {  }, timeout: timeout, type: 'SsoSettingsDto')
       end
@@ -9744,7 +10040,7 @@ module Calendoro
       #
       # Lists SAML and OIDC identity provider connections.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def list_sso_connections(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/sso/connections', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ListSsoConnectionsResponse')
       end
@@ -9758,7 +10054,7 @@ module Calendoro
       #
       # Lists email domains claimed for single sign-on and whether they are verified.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def list_sso_domains(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/sso/domains', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ListSsoDomainsResponse')
       end
@@ -9808,7 +10104,7 @@ module Calendoro
       #
       # Checks an identity provider's settings without changing anything.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def test_sso_connection(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/sso/connections/{id}/test', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -9826,7 +10122,7 @@ module Calendoro
       #
       # Refuses future public bookings from an email or domain.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_add_blocklist(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/trust/blocklist', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'TrustBlocklistEntryDto')
       end
@@ -9835,7 +10131,7 @@ module Calendoro
       #
       # Returns the provider's consent URL for connecting a sending mailbox.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_authorize_mail_sender(provider, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/trust/mail-sender/{provider}/authorize', path_params: { 'provider' => provider }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'AccountsSocialUrlDto')
       end
@@ -9844,7 +10140,7 @@ module Calendoro
       #
       # Checks URLs against the unsafe-site list. Event types with flagged links cannot be saved.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def trust_check_links(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/trust/check-links', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'TrustCheckLinksDto')
       end
@@ -9853,7 +10149,7 @@ module Calendoro
       #
       # Exchanges the provider's code and state for a sending mailbox.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_complete_mail_sender(provider, body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/trust/mail-sender/{provider}/complete', path_params: { 'provider' => provider }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'TrustMailSenderDto')
       end
@@ -9862,7 +10158,7 @@ module Calendoro
       #
       # Turns off LDAP sign-in.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def trust_delete_ldap(timeout: nil)
         @c.request(:delete, '/v1/trust/ldap', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -9871,7 +10167,7 @@ module Calendoro
       #
       # Stops sending through the connected mailbox.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_delete_mail_sender(timeout: nil)
         @c.request(:delete, '/v1/trust/mail-sender', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -9880,7 +10176,7 @@ module Calendoro
       #
       # Goes back to the default mail sender.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_delete_smtp(timeout: nil)
         @c.request(:delete, '/v1/trust/smtp', path_params: {  }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -9907,7 +10203,7 @@ module Calendoro
       #
       # Returns whether HIPAA mode is available and on, the current BAA template and its acceptance, and the vendor groups it refuses.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def trust_get_hipaa(timeout: nil)
         @c.request(:get, '/v1/trust/hipaa', path_params: {  }, query: {  }, timeout: timeout, type: 'TrustHipaaDto')
       end
@@ -9916,7 +10212,7 @@ module Calendoro
       #
       # Returns directory settings for LDAP sign-in; the bind password is never returned.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def trust_get_ldap(timeout: nil)
         @c.request(:get, '/v1/trust/ldap', path_params: {  }, query: {  }, timeout: timeout, type: 'TrustGetLdapResponse')
       end
@@ -9925,7 +10221,7 @@ module Calendoro
       #
       # Returns the cookie banner switch and the privacy page text shown on the organization's booking pages.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def trust_get_legal(timeout: nil)
         @c.request(:get, '/v1/trust/legal', path_params: {  }, query: {  }, timeout: timeout, type: 'TrustLegalDto')
       end
@@ -9934,7 +10230,7 @@ module Calendoro
       #
       # Returns the connected Google or Microsoft mailbox that sends email.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def trust_get_mail_sender(timeout: nil)
         @c.request(:get, '/v1/trust/mail-sender', path_params: {  }, query: {  }, timeout: timeout, type: 'TrustMailSenderDto')
       end
@@ -9943,7 +10239,7 @@ module Calendoro
       #
       # Returns bot protection and invitee verification settings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def trust_get_settings(timeout: nil)
         @c.request(:get, '/v1/trust/settings', path_params: {  }, query: {  }, timeout: timeout, type: 'TrustSettingsDto')
       end
@@ -9952,7 +10248,7 @@ module Calendoro
       #
       # Returns the organization's own SMTP server settings; the password is never returned.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def trust_get_smtp(timeout: nil)
         @c.request(:get, '/v1/trust/smtp', path_params: {  }, query: {  }, timeout: timeout, type: 'TrustGetSmtpResponse')
       end
@@ -9961,7 +10257,7 @@ module Calendoro
       #
       # Lists emails and domains that may not book.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:read` scope.
       def trust_list_blocklist(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/trust/blocklist', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'TrustListBlocklistResponse')
       end
@@ -10029,7 +10325,7 @@ module Calendoro
       #
       # Configures LDAP sign-in for the organization.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def trust_put_ldap(body, timeout: nil)
         @c.request(:put, '/v1/trust/ldap', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'TrustLdapDto')
       end
@@ -10038,7 +10334,7 @@ module Calendoro
       #
       # Turns the cookie banner on or off and sets the privacy page text.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_put_legal(body, timeout: nil)
         @c.request(:put, '/v1/trust/legal', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'TrustLegalDto')
       end
@@ -10047,7 +10343,7 @@ module Calendoro
       #
       # Sends the organization's email through its own SMTP server.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_put_smtp(body, timeout: nil)
         @c.request(:put, '/v1/trust/smtp', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'TrustSmtpDto')
       end
@@ -10056,7 +10352,7 @@ module Calendoro
       #
       # Takes an entry off the blocklist.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_remove_blocklist(id, timeout: nil)
         @c.request(:delete, '/v1/trust/blocklist/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -10074,7 +10370,7 @@ module Calendoro
       #
       # Seals every free-text booking answer, audits reads of booking and client records, and refuses vendors without a BAA while on.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_set_hipaa(body, timeout: nil)
         @c.request(:put, '/v1/trust/hipaa', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'TrustHipaaDto')
       end
@@ -10083,7 +10379,7 @@ module Calendoro
       #
       # Checks that the directory can be reached and bound to.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def trust_test_ldap(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/trust/ldap/test', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -10092,7 +10388,7 @@ module Calendoro
       #
       # Sends a test message through the configured SMTP server.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_test_smtp(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/trust/smtp/test', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'Ok')
       end
@@ -10101,7 +10397,7 @@ module Calendoro
       #
       # Changes bot protection and invitee verification settings for public pages.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `organizations:write` scope.
       def trust_update_settings(body, timeout: nil)
         @c.request(:put, '/v1/trust/settings', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'TrustSettingsDto')
       end
@@ -10110,7 +10406,7 @@ module Calendoro
       #
       # Changes an identity provider's settings.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def update_sso_connection(id, body, timeout: nil)
         @c.request(:patch, '/v1/sso/connections/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: nil)
       end
@@ -10119,7 +10415,7 @@ module Calendoro
       #
       # Turns SSO on or off or enforces it. Enforcing it blocks password sign-in for covered users.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def update_sso_settings(body, timeout: nil)
         @c.request(:put, '/v1/sso/settings', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'SsoSettingsDto')
       end
@@ -10128,7 +10424,7 @@ module Calendoro
       #
       # Checks the DNS record and marks the domain verified when it matches.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `sso:write` scope.
       def verify_sso_domain(id, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/sso/domains/{id}/verify', path_params: { 'id' => id }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'SsoDomainDto')
       end
@@ -10144,7 +10440,7 @@ module Calendoro
       #
       # Lists recorded patch tests for an event type, newest first.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def parity_list_patch_tests(event_type_id:, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/patch-tests', path_params: {  }, query: { 'eventTypeId' => event_type_id, 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListPatchTestsResponse')
       end
@@ -10158,7 +10454,7 @@ module Calendoro
       #
       # Lists staff members whose length or price differs for this event type.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:read` scope.
       def parity_list_staff_overrides(id, cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/event-types/{id}/staff-overrides', path_params: { 'id' => id }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListStaffOverridesResponse')
       end
@@ -10172,7 +10468,7 @@ module Calendoro
       #
       # Sets how long this event type takes and what it costs with one staff member. Both null removes it.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
       def parity_put_staff_override(id, body, timeout: nil)
         @c.request(:put, '/v1/parity/event-types/{id}/staff-overrides', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'ParityStaffOverrideDto')
       end
@@ -10181,7 +10477,7 @@ module Calendoro
       #
       # Records that a client had a patch test, which the event type's patchTestMaxDays setting checks at booking.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `event_types:write` scope.
       def parity_record_patch_test(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/patch-tests', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'ParityPatchTestDto')
       end
@@ -10469,7 +10765,7 @@ module Calendoro
       #
       # Creates a private link for someone outside the organization to share their calendar's free/busy time. The link is returned once.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def calsync_create_share(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calendar-ai/shares', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalsyncCreateShareResponse')
       end
@@ -10487,7 +10783,7 @@ module Calendoro
       #
       # Lists the outside colleagues invited to share their free/busy time with the caller.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def calsync_list_shares(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calendar-ai/shares', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalsyncListSharesResponse')
       end
@@ -10528,7 +10824,7 @@ module Calendoro
       #
       # Revokes the share and deletes the stored calendar address.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def calsync_revoke_share(id, timeout: nil)
         @c.request(:delete, '/v1/calendar-ai/shares/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -10537,7 +10833,7 @@ module Calendoro
       #
       # Sets which of the caller's event types the colleague's busy time blocks.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def calsync_update_share(id, body, timeout: nil)
         @c.request(:patch, '/v1/calendar-ai/shares/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'CalsyncShareDto')
       end
@@ -10553,7 +10849,7 @@ module Calendoro
       #
       # Marks a recurring meeting the caller organizes: when an occurrence lands on a conflict, it moves to the first time the caller and colleagues in the organization are free, within its policy, shortened if allowed.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def calsync_add_smart_meeting(body, idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/calendar-ai/smart-meetings', path_params: {  }, query: {  }, timeout: timeout, body: body, idempotent: true, idempotency_key: idempotency_key, type: 'CalsyncSmartMeetingDto')
       end
@@ -10562,7 +10858,7 @@ module Calendoro
       #
       # The meeting stays where it is from now on.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:write` scope.
       def calsync_delete_smart_meeting(id, timeout: nil)
         @c.request(:delete, '/v1/calendar-ai/smart-meetings/{id}', path_params: { 'id' => id }, query: {  }, timeout: timeout, type: 'Ok')
       end
@@ -10571,7 +10867,7 @@ module Calendoro
       #
       # Lists recurring meetings the caller organizes that move themselves off conflicts.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `availability:read` scope.
       def calsync_list_smart_meetings(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/calendar-ai/smart-meetings', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'CalsyncListSmartMeetingsResponse')
       end
@@ -10758,7 +11054,7 @@ module Calendoro
       #
       # Lists every team with its parent and how many people it has directly and with its sub-teams.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `teams:read` scope.
       def parity_list_team_tree(cursor: nil, limit: nil, timeout: nil)
         @c.request(:get, '/v1/parity/teams', path_params: {  }, query: { 'cursor' => cursor, 'limit' => limit }, timeout: timeout, type: 'ParityListTeamTreeResponse')
       end
@@ -10772,7 +11068,7 @@ module Calendoro
       #
       # Sets a team's parent and whether its event types also draw on the members of its sub-teams. Refuses loops.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `teams:write` scope.
       def parity_put_team_parent(id, body, timeout: nil)
         @c.request(:put, '/v1/parity/teams/{id}/parent', path_params: { 'id' => id }, query: {  }, timeout: timeout, body: body, type: 'ParityTeamNodeDto')
       end
@@ -10813,7 +11109,7 @@ module Calendoro
       #
       # Returns a short-lived message the caller sends the bot to link their account.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_create_telegram_code(idempotency_key: nil, timeout: nil)
         @c.request(:post, '/v1/parity/telegram/code', path_params: {  }, query: {  }, timeout: timeout, idempotent: true, idempotency_key: idempotency_key, type: 'ParityTelegramCodeDto')
       end
@@ -10822,7 +11118,7 @@ module Calendoro
       #
       # Removes the bot, its webhook and everyone's links.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_delete_telegram(timeout: nil)
         @c.request(:delete, '/v1/parity/telegram', path_params: {  }, query: {  }, timeout: timeout, type: 'ParityTelegramDto')
       end
@@ -10831,7 +11127,7 @@ module Calendoro
       #
       # Says whether the organization has a bot and whether the caller has linked their Telegram account.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:read` scope.
       def parity_get_telegram(timeout: nil)
         @c.request(:get, '/v1/parity/telegram', path_params: {  }, query: {  }, timeout: timeout, type: 'ParityTelegramDto')
       end
@@ -10840,7 +11136,7 @@ module Calendoro
       #
       # Registers the webhook with a secret, then stores the bot token encrypted.
       #
-      # Needs a user session; API keys and OAuth tokens are refused.
+      # Needs a session, or an API key or OAuth token with the `integrations:write` scope.
       def parity_put_telegram(body, timeout: nil)
         @c.request(:put, '/v1/parity/telegram', path_params: {  }, query: {  }, timeout: timeout, body: body, type: 'ParityTelegramDto')
       end
@@ -11184,6 +11480,7 @@ module Calendoro
     attr_reader :accounting
     attr_reader :analytics
     attr_reader :apple_messages_for_business
+    attr_reader :apps
     attr_reader :apps_and_integrations
     attr_reader :assistants
     attr_reader :authentication
@@ -11192,6 +11489,7 @@ module Calendoro
     attr_reader :billing
     attr_reader :bookings
     attr_reader :calendar_defense
+    attr_reader :calendar_feeds
     attr_reader :calendars
     attr_reader :campaigns
     attr_reader :channels
@@ -11203,6 +11501,7 @@ module Calendoro
     attr_reader :contacts
     attr_reader :directory
     attr_reader :event_types
+    attr_reader :external_events
     attr_reader :follow_ups
     attr_reader :google_workspace
     attr_reader :holds
@@ -11229,6 +11528,7 @@ module Calendoro
     attr_reader :recruiting
     attr_reader :routing
     attr_reader :sms
+    attr_reader :search
     attr_reader :security_and_compliance
     attr_reader :service_details
     attr_reader :services
@@ -11250,6 +11550,7 @@ module Calendoro
       @accounting = Resources::Accounting.new(self)
       @analytics = Resources::Analytics.new(self)
       @apple_messages_for_business = Resources::AppleMessagesForBusiness.new(self)
+      @apps = Resources::Apps.new(self)
       @apps_and_integrations = Resources::AppsAndIntegrations.new(self)
       @assistants = Resources::Assistants.new(self)
       @authentication = Resources::Authentication.new(self)
@@ -11258,6 +11559,7 @@ module Calendoro
       @billing = Resources::Billing.new(self)
       @bookings = Resources::Bookings.new(self)
       @calendar_defense = Resources::CalendarDefense.new(self)
+      @calendar_feeds = Resources::CalendarFeeds.new(self)
       @calendars = Resources::Calendars.new(self)
       @campaigns = Resources::Campaigns.new(self)
       @channels = Resources::Channels.new(self)
@@ -11269,6 +11571,7 @@ module Calendoro
       @contacts = Resources::Contacts.new(self)
       @directory = Resources::Directory.new(self)
       @event_types = Resources::EventTypes.new(self)
+      @external_events = Resources::ExternalEvents.new(self)
       @follow_ups = Resources::FollowUps.new(self)
       @google_workspace = Resources::GoogleWorkspace.new(self)
       @holds = Resources::Holds.new(self)
@@ -11295,6 +11598,7 @@ module Calendoro
       @recruiting = Resources::Recruiting.new(self)
       @routing = Resources::Routing.new(self)
       @sms = Resources::SMS.new(self)
+      @search = Resources::Search.new(self)
       @security_and_compliance = Resources::SecurityAndCompliance.new(self)
       @service_details = Resources::ServiceDetails.new(self)
       @services = Resources::Services.new(self)

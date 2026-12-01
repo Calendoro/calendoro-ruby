@@ -1015,13 +1015,7 @@ module Calendoro
       field :id, 'id', nil
       field :type, 'type', nil
       field :created_at, 'createdAt', nil
-      field :data, 'data', 'AppsHookEnvelopeDtoData'
-    end
-
-    class AppsHookEnvelopeDtoData < ::Calendoro::Model
-      field :booking, 'booking', 'BookingDto'
-      field :previous_start_at, 'previousStartAt', nil
-      field :cancelled_by, 'cancelledBy', nil
+      field :data, 'data', { of: nil }
     end
 
     class AppsHookSamplesResponse < ::Calendoro::Model
@@ -1104,6 +1098,12 @@ module Calendoro
       field :units, 'units', nil
     end
 
+    class AppsSearchContactsResponse < ::Calendoro::Model
+      field :data, 'data', ['ContactsContactDto']
+      # Pass as `cursor` to get the next page; null on the last page.
+      field :next_cursor, 'nextCursor', nil
+    end
+
     class AppsSlackChannelOptionDto < ::Calendoro::Model
       field :id, 'id', nil
       field :name, 'name', nil
@@ -1147,6 +1147,7 @@ module Calendoro
       field :event, 'event', nil
       field :created_at, 'createdAt', nil
       field :secret, 'secret', nil
+      field :expires_at, 'expiresAt', nil
     end
 
     class AppsTrackingDto < ::Calendoro::Model
@@ -1328,6 +1329,12 @@ module Calendoro
       field :time_zone, 'timeZone', nil
       # The person who booked.
       field :invitee, 'invitee', 'BookingDtoInvitee'
+      # Your own id for this booking, unique per event type.
+      field :external_id, 'externalId', nil
+      # Your own flat key/value data.
+      field :metadata, 'metadata', { of: nil }
+      # Only `going` takes a seat.
+      field :rsvp_status, 'rsvpStatus', nil
       # Booking question answers by question id. A file question's answer is its upload id.
       field :answers, 'answers', { of: nil }
       # File questions only: the attached file's name by question id. Absent when the booking has no files.
@@ -1352,7 +1359,9 @@ module Calendoro
     # The person who booked.
     class BookingDtoInvitee < ::Calendoro::Model
       field :name, 'name', nil
+      # Empty for an RSVP booked with `invitee.externalId` only.
       field :email, 'email', nil
+      field :external_id, 'externalId', nil
     end
 
     class BookingDtoRescheduleRequest < ::Calendoro::Model
@@ -1564,6 +1573,35 @@ module Calendoro
       field :name, 'name', nil
       field :primary, 'primary', nil
       field :time_zone, 'timeZone', nil
+    end
+
+    class CalendarFeedCreateRequest < ::Calendoro::Model
+      field :scope, 'scope', nil
+      # Required, non-empty, for scope event_type
+      field :event_type_ids, 'eventTypeIds', [nil]
+      # Add the owner's connected calendars' busy blocks, titled Busy
+      field :include_external, 'includeExternal', nil
+      field :past_days, 'pastDays', nil
+      field :future_days, 'futureDays', nil
+    end
+
+    class CalendarFeedDto < ::Calendoro::Model
+      field :id, 'id', nil
+      field :url, 'url', nil
+      field :scope, 'scope', nil
+      field :event_type_ids, 'eventTypeIds', [nil]
+      field :include_external, 'includeExternal', nil
+      field :past_days, 'pastDays', nil
+      field :future_days, 'futureDays', nil
+      field :created_at, 'createdAt', nil
+      field :rotated_at, 'rotatedAt', nil
+      field :last_fetched_at, 'lastFetchedAt', nil
+    end
+
+    class CalendarFeedsListResponse < ::Calendoro::Model
+      field :data, 'data', ['CalendarFeedDto']
+      # Pass as `cursor` to get the next page; null on the last page.
+      field :next_cursor, 'nextCursor', nil
     end
 
     class CalsyncAddSmartMeetingRequest < ::Calendoro::Model
@@ -2476,6 +2514,10 @@ module Calendoro
       field :email_company, 'emailCompany', nil
     end
 
+    class ClaimParams < ::Calendoro::Model
+      field :token, 'token', nil
+    end
+
     class CommerceAddClassSessionsRequest < ::Calendoro::Model
       field :start_at, 'startAt', nil
       field :time_zone, 'timeZone', nil
@@ -2529,8 +2571,7 @@ module Calendoro
     class CommerceClassBookRequest < ::Calendoro::Model
       # Invitee's IANA zone, used in their emails.
       field :time_zone, 'timeZone', nil
-      # Who the meeting is booked for.
-      field :invitee, 'invitee', 'CreateBookingRequestInvitee'
+      field :invitee, 'invitee', 'PublicCreateBookingRequestInvitee'
       # Answers to the event type's questions, by question id.
       field :answers, 'answers', { of: nil }
       field :recurrence_count, 'recurrenceCount', nil
@@ -2702,8 +2743,7 @@ module Calendoro
     class CommerceEventBookRequest < ::Calendoro::Model
       # Invitee's IANA zone, used in their emails.
       field :time_zone, 'timeZone', nil
-      # Who the meeting is booked for.
-      field :invitee, 'invitee', 'CreateBookingRequestInvitee'
+      field :invitee, 'invitee', 'PublicCreateBookingRequestInvitee'
       # Answers to the event type's questions, by question id.
       field :answers, 'answers', { of: nil }
       field :recurrence_count, 'recurrenceCount', nil
@@ -2930,7 +2970,7 @@ module Calendoro
       field :start_at, 'startAt', nil
       field :start_ats, 'startAts', [nil]
       field :time_zone, 'timeZone', nil
-      field :invitee, 'invitee', 'Ideas2CreateRelayRequestParticipantsItem'
+      field :invitee, 'invitee', 'PublicCreateBookingRequestInvitee'
       field :phone, 'phone', nil
       field :locale, 'locale', nil
       field :trust, 'trust', 'PublicCreateBookingRequestTrust'
@@ -3171,8 +3211,7 @@ module Calendoro
     class CommerceServiceBookRequest < ::Calendoro::Model
       # Invitee's IANA zone, used in their emails.
       field :time_zone, 'timeZone', nil
-      # Who the meeting is booked for.
-      field :invitee, 'invitee', 'CreateBookingRequestInvitee'
+      field :invitee, 'invitee', 'PublicCreateBookingRequestInvitee'
       # Answers to the event type's questions, by question id.
       field :answers, 'answers', { of: nil }
       field :recurrence_count, 'recurrenceCount', nil
@@ -3784,6 +3823,14 @@ module Calendoro
       field :invitee, 'invitee', 'CreateBookingRequestInvitee'
       # Answers to the event type's questions, by question id.
       field :answers, 'answers', { of: nil }
+      # Your own id for this booking; a repeat on the same event type is a 409.
+      field :external_id, 'externalId', nil
+      # Your own flat key/value data, echoed in responses and webhooks.
+      field :metadata, 'metadata', { of: nil }
+      # `none` sends the invitee and host no email or SMS.
+      field :notifications, 'notifications', nil
+      # `interested` takes no seat. Default `going`.
+      field :rsvp_status, 'rsvpStatus', nil
       field :recurrence_count, 'recurrenceCount', nil
       field :duration_minutes, 'durationMinutes', nil
       field :location, 'location', 'CreateBookingRequestLocation'
@@ -3795,7 +3842,10 @@ module Calendoro
     # Who the meeting is booked for.
     class CreateBookingRequestInvitee < ::Calendoro::Model
       field :name, 'name', nil
+      # Optional only when `externalId` is given.
       field :email, 'email', nil
+      # Your own id for the invitee.
+      field :external_id, 'externalId', nil
     end
 
     class CreateBookingRequestLocation < ::Calendoro::Model
@@ -3839,6 +3889,9 @@ module Calendoro
       field :recurrence, 'recurrence', 'EventTypeRecurrenceDto2'
       field :round_robin, 'roundRobin', 'RoundRobinSettingsDto2'
       field :settings, 'settings', 'EventTypeSettingsDto2'
+      # Your own id for this event type, unique per organization.
+      field :external_id, 'externalId', nil
+      field :metadata, 'metadata', { of: nil }
     end
 
     class CreateEventTypeRequestLocation < ::Calendoro::Model
@@ -3989,8 +4042,7 @@ module Calendoro
       field :start_at, 'startAt', nil
       # Invitee's IANA zone, used in their emails.
       field :time_zone, 'timeZone', nil
-      # Who the meeting is booked for.
-      field :invitee, 'invitee', 'CreateBookingRequestInvitee'
+      field :invitee, 'invitee', 'PublicCreateBookingRequestInvitee'
       # Answers to the event type's questions, by question id.
       field :answers, 'answers', { of: nil }
       field :recurrence_count, 'recurrenceCount', nil
@@ -4021,10 +4073,14 @@ module Calendoro
       field :custom_headers, 'customHeaders', { of: nil }
       # Payload version.
       field :version, 'version', nil
+      # Body format: `calendoro`, `calendly_v2` or `calcom_v2`.
+      field :payload_format, 'payloadFormat', nil
       # Scope to these users; empty with empty teamIds means the whole organization.
       field :user_ids, 'userIds', [nil]
       # Scope to members of these teams.
       field :team_ids, 'teamIds', [nil]
+      # Up to 5 distinct offsets, 5 to 10080 minutes, for booking.starting_soon.
+      field :starting_soon_offsets_minutes, 'startingSoonOffsetsMinutes', [nil]
     end
 
     class CrmAttachGreenhouseLinkResponse < ::Calendoro::Model
@@ -4165,6 +4221,71 @@ module Calendoro
       field :sync_team_ids, 'syncTeamIds', [nil]
     end
 
+    class CrosslyCancelOccurrenceRequest < ::Calendoro::Model
+      field :reason, 'reason', nil
+      # False cancels the bookings without emailing invitees and guests.
+      field :notify, 'notify', nil
+    end
+
+    class CrosslyCancelOccurrenceResponse < ::Calendoro::Model
+      # `occ_<event type id>_<start as epoch milliseconds>`.
+      field :occurrence_id, 'occurrenceId', nil
+      field :start_at, 'startAt', nil
+      field :end_at, 'endAt', nil
+      # Seats still free; an event type without seats counts one.
+      field :seats_left, 'seatsLeft', nil
+      field :cancelled, 'cancelled', nil
+      field :cancelled_bookings, 'cancelledBookings', nil
+    end
+
+    class CrosslyExternalEventDto < ::Calendoro::Model
+      field :external_id, 'externalId', nil
+      field :title, 'title', nil
+      field :start_at, 'startAt', nil
+      field :end_at, 'endAt', nil
+      field :all_day, 'allDay', nil
+      field :status, 'status', nil
+      field :url, 'url', nil
+      field :kind, 'kind', nil
+      field :blocks_availability, 'blocksAvailability', nil
+    end
+
+    class CrosslyExternalEventRequest < ::Calendoro::Model
+      field :title, 'title', nil
+      field :start_at, 'startAt', nil
+      # Null for an all-day event without an end (it covers 24 hours) or a point in time.
+      field :end_at, 'endAt', nil
+      field :all_day, 'allDay', nil
+      field :status, 'status', nil
+      field :url, 'url', nil
+      # Your own label, for filtering.
+      field :kind, 'kind', nil
+      # True makes it busy time for every host of the organization.
+      field :blocks_availability, 'blocksAvailability', nil
+    end
+
+    class CrosslyListExternalEventsResponse < ::Calendoro::Model
+      field :data, 'data', ['CrosslyExternalEventDto']
+      # Pass as `cursor` to get the next page; null on the last page.
+      field :next_cursor, 'nextCursor', nil
+    end
+
+    class CrosslyListOccurrencesResponse < ::Calendoro::Model
+      field :data, 'data', ['CrosslyOccurrenceDto']
+      # Pass as `cursor` to get the next page; null on the last page.
+      field :next_cursor, 'nextCursor', nil
+    end
+
+    class CrosslyOccurrenceDto < ::Calendoro::Model
+      # `occ_<event type id>_<start as epoch milliseconds>`.
+      field :occurrence_id, 'occurrenceId', nil
+      field :start_at, 'startAt', nil
+      field :end_at, 'endAt', nil
+      # Seats still free; an event type without seats counts one.
+      field :seats_left, 'seatsLeft', nil
+      field :cancelled, 'cancelled', nil
+    end
+
     class DeveloperAuthorizedAppDto < ::Calendoro::Model
       field :app_id, 'appId', nil
       field :name, 'name', nil
@@ -4210,6 +4331,8 @@ module Calendoro
       field :type, 'type', nil
       field :redirect_uris, 'redirectUris', [nil]
       field :scopes, 'scopes', [nil]
+      # Confidential apps with the `platform:tenants` scope only.
+      field :platform_tenants, 'platformTenants', nil
     end
 
     class DeveloperCreateOAuthAppResponse < ::Calendoro::Model
@@ -4252,6 +4375,8 @@ module Calendoro
       field :type, 'type', nil
       field :redirect_uris, 'redirectUris', [nil]
       field :scopes, 'scopes', [nil]
+      # Confidential apps only: may create organizations for its customers (client_credentials, scope `platform:tenants`).
+      field :platform_tenants, 'platformTenants', nil
       field :created_at, 'createdAt', nil
     end
 
@@ -4281,6 +4406,10 @@ module Calendoro
       field :type, 'type', nil
       field :mode, 'mode', nil
       field :delivery, 'delivery', nil
+    end
+
+    class DeveloperUpdateOAuthAppRequest < ::Calendoro::Model
+      field :platform_tenants, 'platformTenants', nil
     end
 
     class DomainsBrandingDto < ::Calendoro::Model
@@ -4634,6 +4763,10 @@ module Calendoro
       field :recurrence, 'recurrence', 'EventTypeRecurrenceDto'
       field :round_robin, 'roundRobin', 'RoundRobinSettingsDto'
       field :settings, 'settings', 'EventTypeSettingsDto'
+      # Your own id for this event type, unique per organization.
+      field :external_id, 'externalId', nil
+      # Your own flat key/value data (max 50 keys).
+      field :metadata, 'metadata', { of: nil }
       field :created_at, 'createdAt', nil
       field :updated_at, 'updatedAt', nil
     end
@@ -4721,12 +4854,34 @@ module Calendoro
 
     class EventTypeRecurrenceDto < ::Calendoro::Model
       field :frequency, 'frequency', nil
+      # Most occurrences an invitee can book in one go.
       field :max_occurrences, 'maxOccurrences', nil
+      # Every n weeks (biweekly: n x 2 weeks) or months.
+      field :interval, 'interval', nil
+      # No occurrence after this instant.
+      field :until_, 'until', nil
+      # Most occurrences, counted from the first.
+      field :count, 'count', nil
+      # Weekly and biweekly: days of the week, MO to SU.
+      field :by_weekday, 'byWeekday', [nil]
+      # First occurrence; defaults to the event type's earliest booking.
+      field :start_at, 'startAt', nil
     end
 
     class EventTypeRecurrenceDto2 < ::Calendoro::Model
       field :frequency, 'frequency', nil
+      # Most occurrences an invitee can book in one go.
       field :max_occurrences, 'maxOccurrences', nil
+      # Every n weeks (biweekly: n x 2 weeks) or months.
+      field :interval, 'interval', nil
+      # No occurrence after this instant.
+      field :until_, 'until', nil
+      # Most occurrences, counted from the first.
+      field :count, 'count', nil
+      # Weekly and biweekly: days of the week, MO to SU.
+      field :by_weekday, 'byWeekday', [nil]
+      # First occurrence; defaults to the event type's earliest booking.
+      field :start_at, 'startAt', nil
     end
 
     class EventTypeSettingsDto < ::Calendoro::Model
@@ -5123,6 +5278,14 @@ module Calendoro
       field :invitee, 'invitee', 'CreateBookingRequestInvitee'
       # Answers to the event type's questions, by question id.
       field :answers, 'answers', { of: nil }
+      # Your own id for this booking; a repeat on the same event type is a 409.
+      field :external_id, 'externalId', nil
+      # Your own flat key/value data, echoed in responses and webhooks.
+      field :metadata, 'metadata', { of: nil }
+      # `none` sends the invitee and host no email or SMS.
+      field :notifications, 'notifications', nil
+      # `interested` takes no seat. Default `going`.
+      field :rsvp_status, 'rsvpStatus', nil
       field :recurrence_count, 'recurrenceCount', nil
       field :duration_minutes, 'durationMinutes', nil
       field :location, 'location', 'CreateBookingRequestLocation'
@@ -5264,16 +5427,11 @@ module Calendoro
 
     class Ideas2CreateRelayRequest < ::Calendoro::Model
       field :event_type_id, 'eventTypeId', nil
-      field :participants, 'participants', ['Ideas2CreateRelayRequestParticipantsItem']
+      field :participants, 'participants', ['PublicCreateBookingRequestInvitee']
       field :window_days, 'windowDays', nil
       field :expires_in_days, 'expiresInDays', nil
       field :time_zone, 'timeZone', nil
       field :locale, 'locale', nil
-    end
-
-    class Ideas2CreateRelayRequestParticipantsItem < ::Calendoro::Model
-      field :name, 'name', nil
-      field :email, 'email', nil
     end
 
     class Ideas2FairnessDto < ::Calendoro::Model
@@ -5531,10 +5689,6 @@ module Calendoro
       field :value, 'value', nil
     end
 
-    class IdeasPublicReceiptRequest < ::Calendoro::Model
-      field :token, 'token', nil
-    end
-
     class IdeasReceiptDto < ::Calendoro::Model
       field :receipt, 'receipt', nil
       field :claims, 'claims', 'IdeasReceiptDtoClaims'
@@ -5626,22 +5780,40 @@ module Calendoro
       field :bookings, 'bookings', nil
       field :status, 'status', nil
       field :error_code, 'errorCode', nil
+      field :dry_run, 'dryRun', nil
       field :counts, 'counts', 'ImportsRunDtoCounts'
       field :notices, 'notices', ['ImportsRunDtoNoticesItem']
+      field :mapping, 'mapping', ['ImportsRunDtoMappingItem']
       field :created_at, 'createdAt', nil
       field :finished_at, 'finishedAt', nil
+      field :rolled_back_at, 'rolledBackAt', nil
     end
 
     class ImportsRunDtoCounts < ::Calendoro::Model
       field :event_types, 'eventTypes', nil
       field :schedules, 'schedules', nil
       field :bookings, 'bookings', nil
+      field :contacts, 'contacts', nil
+      field :routing_forms, 'routingForms', nil
+      field :webhooks, 'webhooks', nil
+      field :link_aliases, 'linkAliases', nil
       field :duplicates, 'duplicates', nil
+      field :skipped, 'skipped', nil
       field :failed, 'failed', nil
+    end
+
+    class ImportsRunDtoMappingItem < ::Calendoro::Model
+      field :kind, 'kind', nil
+      field :source_id, 'sourceId', nil
+      field :target_id, 'targetId', nil
+      field :source_url, 'sourceUrl', nil
+      field :alias_path, 'aliasPath', nil
     end
 
     class ImportsRunDtoNoticesItem < ::Calendoro::Model
       field :row, 'row', nil
+      field :kind, 'kind', nil
+      field :source_id, 'sourceId', nil
       field :message, 'message', nil
     end
 
@@ -5657,6 +5829,39 @@ module Calendoro
       field :time_zone, 'timeZone', nil
       field :bookings, 'bookings', nil
       field :day_first, 'dayFirst', nil
+    end
+
+    class ImportsV2Request < ::Calendoro::Model
+      field :source, 'source', nil
+      field :credentials, 'credentials', 'ImportsV2RequestCredentials'
+      field :include, 'include', [nil]
+      field :bookings, 'bookings', 'ImportsV2RequestBookings'
+      field :options, 'options', 'ImportsV2RequestOptions'
+    end
+
+    class ImportsV2RequestBookings < ::Calendoro::Model
+      field :range, 'range', nil
+      field :from, 'from', nil
+    end
+
+    class ImportsV2RequestCredentials < ::Calendoro::Model
+      field :api_key, 'apiKey', nil
+      field :user_id, 'userId', nil
+      field :account_id, 'accountId', nil
+      field :oauth_connection_id, 'oauthConnectionId', nil
+    end
+
+    class ImportsV2RequestOptions < ::Calendoro::Model
+      field :dry_run, 'dryRun', nil
+      field :notify, 'notify', nil
+      field :fire_webhooks, 'fireWebhooks', nil
+      field :create_link_aliases, 'createLinkAliases', nil
+    end
+
+    class ImportsV2StartDto < ::Calendoro::Model
+      field :id, 'id', nil
+      field :status, 'status', nil
+      field :dry_run, 'dryRun', nil
     end
 
     class InsightsCreateWrongAssignmentRequest < ::Calendoro::Model
@@ -5887,6 +6092,43 @@ module Calendoro
       field :created_at, 'createdAt', nil
     end
 
+    class LinkAliasBulkRequest < ::Calendoro::Model
+      field :aliases, 'aliases', ['LinkAliasCreate2']
+    end
+
+    class LinkAliasCreate2 < ::Calendoro::Model
+      field :path, 'path', nil
+      field :target, 'target', 'ParityPatchTestsQuery'
+      field :source, 'source', nil
+      field :preserve_query, 'preserveQuery', nil
+    end
+
+    class LinkAliasDto < ::Calendoro::Model
+      field :id, 'id', nil
+      field :url, 'url', nil
+      field :path, 'path', nil
+      field :target, 'target', 'LinkAliasDtoTarget'
+      field :source, 'source', nil
+      field :preserve_query, 'preserveQuery', nil
+    end
+
+    class LinkAliasDtoTarget < ::Calendoro::Model
+      field :event_type_id, 'eventTypeId', nil
+    end
+
+    class LinkAliasResolveDto < ::Calendoro::Model
+      field :username, 'username', nil
+      field :slug, 'slug', nil
+      field :location, 'location', nil
+      field :params, 'params', { of: nil }
+    end
+
+    class LinkAliasesBulkResponse < ::Calendoro::Model
+      field :data, 'data', ['LinkAliasDto']
+      # Pass as `cursor` to get the next page; null on the last page.
+      field :next_cursor, 'nextCursor', nil
+    end
+
     class LinksCreateRequest < ::Calendoro::Model
       field :event_type_id, 'eventTypeId', nil
       field :label, 'label', nil
@@ -5999,7 +6241,7 @@ module Calendoro
     class LinksPublicBookingRequest < ::Calendoro::Model
       field :start_at, 'startAt', nil
       field :time_zone, 'timeZone', nil
-      field :invitee, 'invitee', 'Ideas2CreateRelayRequestParticipantsItem'
+      field :invitee, 'invitee', 'PublicCreateBookingRequestInvitee'
       field :answers, 'answers', { of: nil }
       field :locale, 'locale', nil
       field :trust, 'trust', 'PublicCreateBookingRequestTrust'
@@ -6305,6 +6547,9 @@ module Calendoro
       field :requires_confirmation, 'requiresConfirmation', nil
       field :recurrence, 'recurrence', 'EventTypeRecurrenceDto2'
       field :settings, 'settings', 'EventTypeSettingsDto2'
+      # Your own id for this event type, unique per organization.
+      field :external_id, 'externalId', nil
+      field :metadata, 'metadata', { of: nil }
     end
 
     class ManagedEventTypeLocksDto < ::Calendoro::Model
@@ -7194,6 +7439,10 @@ module Calendoro
       field :tested_at, 'testedAt', nil
     end
 
+    class ParityPatchTestsQuery < ::Calendoro::Model
+      field :event_type_id, 'eventTypeId', nil
+    end
+
     class ParityPickSpotRequest < ::Calendoro::Model
       field :token, 'token', nil
       field :spot, 'spot', nil
@@ -7404,6 +7653,10 @@ module Calendoro
     class ParityTriggerRunDto < ::Calendoro::Model
       field :assigned, 'assigned', nil
       field :skipped, 'skipped', nil
+    end
+
+    class ParityUnlockPageRequest < ::Calendoro::Model
+      field :password, 'password', nil
     end
 
     class ParityUploadFileRequest < ::Calendoro::Model
@@ -7657,6 +7910,44 @@ module Calendoro
       field :amount_minor, 'amountMinor', nil
     end
 
+    class PlatformCreateTenantRequest < ::Calendoro::Model
+      # Your id for this customer. Unique per app.
+      field :external_id, 'externalId', nil
+      field :name, 'name', nil
+      field :time_zone, 'timeZone', nil
+      field :owner, 'owner', 'CommercePaymentLinkCheckoutRequest'
+    end
+
+    class PlatformCreateTenantResponse < ::Calendoro::Model
+      field :access_token, 'accessToken', nil
+      field :refresh_token, 'refreshToken', nil
+      field :expires_in, 'expiresIn', nil
+      field :organization_id, 'organizationId', nil
+      field :user_id, 'userId', nil
+      field :claim_url, 'claimUrl', nil
+    end
+
+    class PlatformListTenantsResponse < ::Calendoro::Model
+      field :data, 'data', ['PlatformTenantDto']
+      # Pass as `cursor` to get the next page; null on the last page.
+      field :next_cursor, 'nextCursor', nil
+    end
+
+    class PlatformTenantDto < ::Calendoro::Model
+      field :organization_id, 'organizationId', nil
+      field :external_id, 'externalId', nil
+      field :name, 'name', nil
+      field :owner_user_id, 'ownerUserId', nil
+      field :claimed, 'claimed', nil
+      field :created_at, 'createdAt', nil
+    end
+
+    class PlatformTokenPair < ::Calendoro::Model
+      field :access_token, 'accessToken', nil
+      field :refresh_token, 'refreshToken', nil
+      field :expires_in, 'expiresIn', nil
+    end
+
     class PollBestDto < ::Calendoro::Model
       field :start_at, 'startAt', nil
       field :end_at, 'endAt', nil
@@ -7834,6 +8125,12 @@ module Calendoro
       field :time_zone, 'timeZone', nil
       # The person who booked.
       field :invitee, 'invitee', 'BookingDtoInvitee'
+      # Your own id for this booking, unique per event type.
+      field :external_id, 'externalId', nil
+      # Your own flat key/value data.
+      field :metadata, 'metadata', { of: nil }
+      # Only `going` takes a seat.
+      field :rsvp_status, 'rsvpStatus', nil
       # Booking question answers by question id. A file question's answer is its upload id.
       field :answers, 'answers', { of: nil }
       # File questions only: the attached file's name by question id. Absent when the booking has no files.
@@ -7892,8 +8189,7 @@ module Calendoro
       field :start_at, 'startAt', nil
       # Invitee's IANA zone, used in their emails.
       field :time_zone, 'timeZone', nil
-      # Who the meeting is booked for.
-      field :invitee, 'invitee', 'CreateBookingRequestInvitee'
+      field :invitee, 'invitee', 'PublicCreateBookingRequestInvitee'
       # Answers to the event type's questions, by question id.
       field :answers, 'answers', { of: nil }
       field :recurrence_count, 'recurrenceCount', nil
@@ -7908,6 +8204,11 @@ module Calendoro
       field :page_access, 'pageAccess', nil
       field :reservation, 'reservation', nil
       field :dry_run, 'dryRun', nil
+    end
+
+    class PublicCreateBookingRequestInvitee < ::Calendoro::Model
+      field :name, 'name', nil
+      field :email, 'email', nil
     end
 
     class PublicCreateBookingRequestTrust < ::Calendoro::Model
@@ -10603,8 +10904,7 @@ module Calendoro
       field :start_at, 'startAt', nil
       # Invitee's IANA zone, used in their emails.
       field :time_zone, 'timeZone', nil
-      # Who the meeting is booked for.
-      field :invitee, 'invitee', 'CreateBookingRequestInvitee'
+      field :invitee, 'invitee', 'PublicCreateBookingRequestInvitee'
       # Answers to the event type's questions, by question id.
       field :answers, 'answers', { of: nil }
       field :recurrence_count, 'recurrenceCount', nil
@@ -11131,6 +11431,10 @@ module Calendoro
       field :cookie_text, 'cookieText', nil
       field :privacy_url, 'privacyUrl', nil
       field :privacy_text, 'privacyText', nil
+      field :cmp_provider, 'cmpProvider', nil
+      field :cmp_config, 'cmpConfig', { of: nil }
+      field :chat_provider, 'chatProvider', nil
+      field :chat_config, 'chatConfig', { of: nil }
     end
 
     class TrustLegalDto2 < ::Calendoro::Model
@@ -11138,6 +11442,10 @@ module Calendoro
       field :cookie_text, 'cookieText', nil
       field :privacy_url, 'privacyUrl', nil
       field :privacy_text, 'privacyText', nil
+      field :cmp_provider, 'cmpProvider', nil
+      field :cmp_config, 'cmpConfig', { of: nil }
+      field :chat_provider, 'chatProvider', nil
+      field :chat_config, 'chatConfig', { of: nil }
     end
 
     class TrustListBlocklistResponse < ::Calendoro::Model
@@ -11179,6 +11487,10 @@ module Calendoro
       field :cookie_text, 'cookieText', nil
       field :privacy_url, 'privacyUrl', nil
       field :privacy_text, 'privacyText', nil
+      field :cmp_provider, 'cmpProvider', nil
+      field :cmp_config, 'cmpConfig', { of: nil }
+      field :chat_provider, 'chatProvider', nil
+      field :chat_config, 'chatConfig', { of: nil }
       field :organization, 'organization', nil
     end
 
@@ -11296,6 +11608,10 @@ module Calendoro
       field :recurrence, 'recurrence', 'EventTypeRecurrenceDto2'
       field :round_robin, 'roundRobin', 'RoundRobinSettingsDto2'
       field :settings, 'settings', 'EventTypeSettingsDto2'
+      # Your own id for this event type, unique per organization.
+      field :external_id, 'externalId', nil
+      # Your own flat key/value data (max 50 keys).
+      field :metadata, 'metadata', { of: nil }
     end
 
     class UpdatePollRequest < ::Calendoro::Model
@@ -11338,8 +11654,10 @@ module Calendoro
       field :payload_template, 'payloadTemplate', nil
       field :custom_headers, 'customHeaders', { of: nil }
       field :version, 'version', nil
+      field :payload_format, 'payloadFormat', nil
       field :user_ids, 'userIds', [nil]
       field :team_ids, 'teamIds', [nil]
+      field :starting_soon_offsets_minutes, 'startingSoonOffsetsMinutes', [nil]
     end
 
     class UserDto < ::Calendoro::Model
@@ -11759,6 +12077,26 @@ module Calendoro
       field :previous_start_at, 'previousStartAt', nil
     end
 
+    class WebhookBookingStartingSoonEvent < ::Calendoro::Model
+      # Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+      field :id, 'id', nil
+      field :type, 'type', nil
+      # When it happened, an ISO 8601 instant.
+      field :created_at, 'createdAt', nil
+      field :data, 'data', 'WebhookBookingStartingSoonEventData'
+      # Present on version 2 endpoints.
+      field :version, 'version', nil
+      # Version 2 endpoints only.
+      field :booking_id, 'bookingId', nil
+      # Version 2 endpoints only.
+      field :event_type_id, 'eventTypeId', nil
+    end
+
+    class WebhookBookingStartingSoonEventData < ::Calendoro::Model
+      field :booking, 'booking', 'BookingDto'
+      field :offset_minutes, 'offsetMinutes', nil
+    end
+
     class WebhookBookingUpdatedEvent < ::Calendoro::Model
       # Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
       field :id, 'id', nil
@@ -11876,10 +12214,14 @@ module Calendoro
       field :custom_header_names, 'customHeaderNames', [nil]
       # Payload version. 2 adds top-level `version`, `bookingId` and `eventTypeId`.
       field :version, 'version', nil
+      # Body format: `calendoro` (default), `calendly_v2` or `calcom_v2`; the latter two only deliver events they have a mapping for and ignore payloadTemplate and version.
+      field :payload_format, 'payloadFormat', nil
       # Scope: only events about these users (as host or owner). Empty with empty teamIds means the whole organization.
       field :user_ids, 'userIds', [nil]
       # Scope: only events about members of these teams, or these teams' event types.
       field :team_ids, 'teamIds', [nil]
+      # Minutes before a booking starts at which booking.starting_soon is sent to this endpoint; empty sends none.
+      field :starting_soon_offsets_minutes, 'startingSoonOffsetsMinutes', [nil]
     end
 
     class WebhookEventTypeCreatedEvent < ::Calendoro::Model
@@ -11919,6 +12261,86 @@ module Calendoro
       # When it happened, an ISO 8601 instant.
       field :created_at, 'createdAt', nil
       field :data, 'data', 'EventTypeDto'
+      # Present on version 2 endpoints.
+      field :version, 'version', nil
+      # Version 2 endpoints only.
+      field :booking_id, 'bookingId', nil
+      # Version 2 endpoints only.
+      field :event_type_id, 'eventTypeId', nil
+    end
+
+    class WebhookExternalEventDeletedEvent < ::Calendoro::Model
+      # Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+      field :id, 'id', nil
+      field :type, 'type', nil
+      # When it happened, an ISO 8601 instant.
+      field :created_at, 'createdAt', nil
+      field :data, 'data', 'WebhookExternalEventUpsertedEventData'
+      # Present on version 2 endpoints.
+      field :version, 'version', nil
+      # Version 2 endpoints only.
+      field :booking_id, 'bookingId', nil
+      # Version 2 endpoints only.
+      field :event_type_id, 'eventTypeId', nil
+    end
+
+    class WebhookExternalEventUpsertedEvent < ::Calendoro::Model
+      # Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+      field :id, 'id', nil
+      field :type, 'type', nil
+      # When it happened, an ISO 8601 instant.
+      field :created_at, 'createdAt', nil
+      field :data, 'data', 'WebhookExternalEventUpsertedEventData'
+      # Present on version 2 endpoints.
+      field :version, 'version', nil
+      # Version 2 endpoints only.
+      field :booking_id, 'bookingId', nil
+      # Version 2 endpoints only.
+      field :event_type_id, 'eventTypeId', nil
+    end
+
+    class WebhookExternalEventUpsertedEventData < ::Calendoro::Model
+      field :external_id, 'externalId', nil
+      field :title, 'title', nil
+      field :start_at, 'startAt', nil
+      field :end_at, 'endAt', nil
+      field :all_day, 'allDay', nil
+      field :status, 'status', nil
+      field :url, 'url', nil
+      field :kind, 'kind', nil
+      field :blocks_availability, 'blocksAvailability', nil
+    end
+
+    class WebhookImportCompletedEvent < ::Calendoro::Model
+      # Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+      field :id, 'id', nil
+      field :type, 'type', nil
+      # When it happened, an ISO 8601 instant.
+      field :created_at, 'createdAt', nil
+      field :data, 'data', 'WebhookImportCompletedEventData'
+      # Present on version 2 endpoints.
+      field :version, 'version', nil
+      # Version 2 endpoints only.
+      field :booking_id, 'bookingId', nil
+      # Version 2 endpoints only.
+      field :event_type_id, 'eventTypeId', nil
+    end
+
+    class WebhookImportCompletedEventData < ::Calendoro::Model
+      field :id, 'id', nil
+      field :source, 'source', nil
+      field :dry_run, 'dryRun', nil
+      field :counts, 'counts', { of: nil }
+      field :error_code, 'errorCode', nil
+    end
+
+    class WebhookImportFailedEvent < ::Calendoro::Model
+      # Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+      field :id, 'id', nil
+      field :type, 'type', nil
+      # When it happened, an ISO 8601 instant.
+      field :created_at, 'createdAt', nil
+      field :data, 'data', 'WebhookImportCompletedEventData'
       # Present on version 2 endpoints.
       field :version, 'version', nil
       # Version 2 endpoints only.
@@ -12163,6 +12585,29 @@ module Calendoro
       field :event_type_id, 'eventTypeId', nil
     end
 
+    class WebhookOccurrenceCancelledEvent < ::Calendoro::Model
+      # Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+      field :id, 'id', nil
+      field :type, 'type', nil
+      # When it happened, an ISO 8601 instant.
+      field :created_at, 'createdAt', nil
+      field :data, 'data', 'WebhookOccurrenceCancelledEventData'
+      # Present on version 2 endpoints.
+      field :version, 'version', nil
+      # Version 2 endpoints only.
+      field :booking_id, 'bookingId', nil
+      # Version 2 endpoints only.
+      field :event_type_id, 'eventTypeId', nil
+    end
+
+    class WebhookOccurrenceCancelledEventData < ::Calendoro::Model
+      field :event_type_id, 'eventTypeId', nil
+      field :occurrence_id, 'occurrenceId', nil
+      field :start_at, 'startAt', nil
+      field :reason, 'reason', nil
+      field :cancelled_bookings, 'cancelledBookings', nil
+    end
+
     class WebhookOutOfOfficeCreatedEvent < ::Calendoro::Model
       # Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
       field :id, 'id', nil
@@ -12374,6 +12819,27 @@ module Calendoro
       field :correct_host_id, 'correctHostId', nil
       field :reason, 'reason', nil
       field :form_id, 'formId', nil
+    end
+
+    class WebhookSeatsChangedEvent < ::Calendoro::Model
+      # Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+      field :id, 'id', nil
+      field :type, 'type', nil
+      # When it happened, an ISO 8601 instant.
+      field :created_at, 'createdAt', nil
+      field :data, 'data', 'WebhookSeatsChangedEventData'
+      # Present on version 2 endpoints.
+      field :version, 'version', nil
+      # Version 2 endpoints only.
+      field :booking_id, 'bookingId', nil
+      # Version 2 endpoints only.
+      field :event_type_id, 'eventTypeId', nil
+    end
+
+    class WebhookSeatsChangedEventData < ::Calendoro::Model
+      field :event_type_id, 'eventTypeId', nil
+      field :occurrence_start_at, 'occurrenceStartAt', nil
+      field :seats_left, 'seatsLeft', nil
     end
 
     class WebhookSecretResponse < ::Calendoro::Model

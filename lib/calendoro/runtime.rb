@@ -92,7 +92,7 @@ module Calendoro
     REQUESTS = { get: Net::HTTP::Get, post: Net::HTTP::Post, put: Net::HTTP::Put, patch: Net::HTTP::Patch, delete: Net::HTTP::Delete }.freeze
     NETWORK_ERRORS = [SocketError, SystemCallError, IOError, EOFError, OpenSSL::SSL::SSLError].freeze
 
-    def initialize(api_key: nil, oauth_token: nil, session_token: nil, base_url: "https://api.calendoro.app", timeout: 30, max_retries: 2)
+    def initialize(api_key: nil, oauth_token: nil, session_token: nil, base_url: "https://api.calendoro.com", timeout: 30, max_retries: 2)
       @token = api_key || oauth_token || session_token
       @base_url = base_url.sub(%r{/+\z}, "")
       @timeout = timeout
